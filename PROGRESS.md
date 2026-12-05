@@ -1,16 +1,17 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M01 complete
-- Next sub-step: M02-A (awaiting owner approval)
-- Last updated: 2026-11-01
+- Module: M02 complete; database-backed guardian and staff workflows available locally
+- Next module: M03 (not started)
+- Last updated: 2026-12-05
 
 ## Module status
 | Module | Status | Sub-steps done | Tests passing | Notes |
 | --- | --- | --- | --- | --- |
 | M00 Foundation | done | A, B, C, D, E | API health, migrations, Ruff, TypeScript and Next build passing | MinIO registry pull remains external blocker |
 | M01 Catalog & public site | done | A, B, C | 20 API tests, 2 Playwright tests, Ruff, mypy, TypeScript and Next build passing | Public catalog and staff workflows complete |
-| M02–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
+| M02 Families and enrollment | done | A–E | 28 API tests; 3 Playwright tests; production web build | Two-connection seat contention, household isolation, waitlist promotion, consent, staff scope, and browser enrollment journey verified. Paid places await M06. |
+| M03–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
 - Models: `apps/api/app/modules/core/models.py`
@@ -19,6 +20,7 @@
 - Audit actions: `docs/audit-actions.md`
 
 ## Decisions
+- 2026-12-05: A guardian account belongs to one household for the singular `/me/household` API. A household can contain multiple guardians and children. Archiving retains the child row. Invitation redemption requires a matching verified email. Scoped staff can access care notes separately from guardian profiles.
 - 2026-10-25: Used the master defaults: one EU VPS, portal subdomain, manual launch payments, configurable SMTP, Europe/Belgrade timezone, Albanian default locale.
 - 2026-10-25: Added a separate ephemeral PostgreSQL service on port 5433 for integration tests.
 - 2026-10-25: Verification and password-reset tokens are returned only in development until M00-D supplies the outbox mail adapter.
@@ -34,6 +36,7 @@
 - Full authorization journeys still need dedicated PostgreSQL integration coverage beyond the current unit/smoke checks.
 
 ## Verification evidence
+- 2026-12-05: Migrated a clean Compose test database through `20261205_0007` and upgraded the existing local development database from `20261101_0006`. Limited the foundation revision to its original tables so a fresh install can run the later catalog migrations. API pytest (22 tests), Ruff lint and formatting, strict mypy, OpenAPI client generation and frontend type checking passed. To repeat, start `postgres-test`, migrate its `yep_test` database on port 5433 with Alembic, and run `uv run pytest` from `apps/api`.
 - 2026-10-25: `python -m compileall -q apps/api/app apps/api/tests apps/api/alembic` passed.
 - 2026-10-25: Re-ran the compile check after M00-B; all auth source, tests and migrations passed syntax compilation.
 - 2026-10-26: M00-C source, tests and scripts passed Python syntax compilation; runtime authorization tests remain blocked by the missing toolchain.

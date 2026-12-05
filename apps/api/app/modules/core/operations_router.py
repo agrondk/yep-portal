@@ -11,6 +11,8 @@ from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.core.files import presigned_url, upload
+from app.modules.admissions.models import Child, Guardian, Household
+from app.modules.core.auth_dependencies import require_csrf
 from app.modules.core.models import AuditEvent, FileObject, JobRun, Role, ScopeType
 from app.modules.core.operations_schemas import (
     AuditResponse,
@@ -20,6 +22,30 @@ from app.modules.core.operations_schemas import (
 )
 
 router = APIRouter(tags=["operations"])
+
+
+def family_file_scope(
+    db: Session, permission: PermissionContext, kind: str, entity_id: uuid.UUID
+) -> dict[str, str]:
+    family = (
+        entity_id
+        if kind == "household"
+        else db.scalar(
+            select(Child.household_id).where(Child.id == entity_id, Child.archived_at.is_(None))
+        )
+    )
+    if family is None or db.get(Household, family) is None:
+        raise AppError("FILE_OWNER_NOT_FOUND", "File owner not found.", 404)
+    membership = db.get(Guardian, permission.auth.user.id)
+    for assignment in permission.assignments:
+        if assignment.role == Role.GUARDIAN and membership and membership.household_id == family:
+            return {"household": str(family)}
+        if assignment.role in {Role.OWNER_ADMIN, Role.OPERATIONS_COORDINATOR} and (
+            (assignment.scope_type == ScopeType.ORGANIZATION and assignment.scope_id is None)
+            or (assignment.scope_type == ScopeType.HOUSEHOLD and assignment.scope_id == family)
+        ):
+            return {"household": str(family)}
+    raise AppError("SCOPE_DENIED", "File owner outside assigned scope.", 403)
 
 
 def _can_access_file(permission: PermissionContext, row: FileObject) -> bool:
@@ -36,7 +62,9 @@ def _can_access_file(permission: PermissionContext, row: FileObject) -> bool:
     return False
 
 
-@router.post("/files", response_model=FileResponse, status_code=201)
+@router.post(
+    "/files", response_model=FileResponse, status_code=201, dependencies=[Depends(require_csrf)]
+)
 def upload_file(
     request: Request,
     file: UploadFile = File(...),
@@ -50,6 +78,12 @@ def upload_file(
         scope_refs = json.loads(scope_refs_json)
     except json.JSONDecodeError as exc:
         raise AppError("SCOPE_REFS_INVALID", "Scope references must be valid JSON.", 400) from exc
+    if not isinstance(scope_refs, dict):
+        raise AppError("SCOPE_REFS_INVALID", "Expected a scope object.", 400)
+    if owner_entity_type in {"household", "child"}:
+        scope_refs = family_file_scope(db, permission, owner_entity_type, owner_entity_id)
+    elif "household" in scope_refs:
+        raise AppError("FILE_OWNER_INVALID", "Use a family record for household files.", 400)
     row = upload(
         db,
         stream=file.file,
@@ -85,7 +119,9 @@ def file_url(
     row = db.get(FileObject, file_id)
     if row is None or row.deleted_at is not None:
         raise AppError("FILE_NOT_FOUND", "File not found.", 404)
-    if not _can_access_file(permission, row):
+    if row.owner_entity_type in {"household", "child"}:
+        family_file_scope(db, permission, row.owner_entity_type, row.owner_entity_id)
+    elif not _can_access_file(permission, row):
         audit.record_failure(
             audit.AuditInput(
                 action="file.downloaded",

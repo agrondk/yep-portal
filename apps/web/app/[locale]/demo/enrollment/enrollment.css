@@ -1,0 +1,22 @@
+.admission-demo {min-height:100vh;background:var(--surface)}
+.admission-bar {background:#102b3e;color:white;padding:18px max(5vw,20px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.admission-bar nav,.admission-tabs,.admission-actions {display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.admission-body {max-width:920px;margin:auto;padding:clamp(20px,5vw,52px) 20px}
+.admission-body small {font-weight:700;color:#24674c}
+.admission-body h1 {font-size:clamp(30px,5vw,44px);font-weight:750;letter-spacing:-.04em}
+.admission-body h2 {font-size:24px;font-weight:700;margin:10px 0 16px}
+.admission-body h3 {font-size:18px;font-weight:700;margin:18px 0 8px}
+.admission-body p {color:#485d6c;line-height:1.6}
+.admission-tabs {margin:28px 0 0;gap:8px}
+.admission-tabs a,.admission-body button,.enrollment-entry {border-radius:9px;padding:10px 16px;font-weight:650;cursor:pointer}
+.admission-tabs a[aria-current],.admission-body button,.enrollment-entry {background:var(--blue-dark);color:white}
+.admission-body .secondary {background:white;color:var(--blue-dark);border:1px solid var(--line)}
+.admission-body button:disabled {opacity:.5;cursor:default}
+.admission-panel {margin:14px 0 20px;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px)}
+.admission-panel h2 span,.admission-row span {font-size:14px;color:var(--blue-dark)}
+.admission-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px;border-top:1px solid var(--line)}
+.admission-row:hover {background:var(--surface)}
+.admission-panel label {display:grid;gap:5px;margin:14px 0;font-weight:600}
+.admission-panel input:not([type=checkbox]),.admission-panel select {width:min(100%,440px);padding:10px;border:1px solid #8699a5;border-radius:8px;background:white}
+.admission-panel .admission-check {display:flex;align-items:center;gap:8px}
+.enrollment-entry {display:inline-block;margin:12px 0}

@@ -8,6 +8,8 @@ from app.core.database import get_db
 from app.core.errors import register_error_handlers
 from app.core.idempotency_middleware import IdempotencyMiddleware
 from app.core.request_id import RequestIdMiddleware
+from app.modules.admissions.router import router as admissions_router
+from app.modules.admissions.workflow_router import router as workflow_router
 from app.modules.catalog.engagement_router import public_router as engagement_public_router
 from app.modules.catalog.engagement_router import router as engagement_router
 from app.modules.catalog.router import public_router as catalog_public_router
@@ -30,6 +32,8 @@ app.add_middleware(RequestIdMiddleware)
 app.add_middleware(IdempotencyMiddleware)
 register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
+app.include_router(admissions_router, prefix=settings.api_v1_prefix)
+app.include_router(workflow_router, prefix=settings.api_v1_prefix)
 app.include_router(access_router, prefix=settings.api_v1_prefix)
 app.include_router(operations_router, prefix=settings.api_v1_prefix)
 app.include_router(catalog_router, prefix=settings.api_v1_prefix)

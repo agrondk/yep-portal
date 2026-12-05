@@ -10,6 +10,27 @@ from app.modules.core.models import JobRun, OutboxMessage
 from app.worker import celery_app
 
 
+@celery_app.task(name="app.tasks.expire_offers")  # type: ignore[misc]
+def expire_offers() -> int:
+    from app.modules.admissions.workflow import expire_due, now, recompute_current
+
+    with SessionLocal.begin() as db:
+        started = now()
+        count = expire_due(db)
+        # Scheduled consent publications can become effective without an API write.
+        recompute_current(db, None)
+        db.add(
+            JobRun(
+                job_name="expire_offers",
+                started_at=started,
+                finished_at=now(),
+                outcome="succeeded",
+                detail={"expired": count},
+            )
+        )
+        return count
+
+
 @celery_app.task(  # type: ignore[misc]
     name="app.tasks.deliver_outbox", autoretry_for=(OSError,), retry_backoff=True, max_retries=3
 )

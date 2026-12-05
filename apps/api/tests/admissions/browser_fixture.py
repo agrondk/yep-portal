@@ -1,0 +1,79 @@
+"""Loopback-only browser fixture: real HTTP, one rollback-only PostgreSQL transaction."""
+
+import json
+import os
+import socket
+import sys
+import threading
+from collections.abc import Iterator
+
+import uvicorn
+from sqlalchemy import create_engine
+from sqlalchemy.engine import make_url
+from sqlalchemy.orm import Session
+from test_families import account
+from test_workflow import course
+
+from app.core.database import get_db
+from app.main import app
+from app.modules.core.models import Role
+
+
+def main() -> None:
+    url = make_url(
+        os.getenv(
+            "YEP_TEST_DATABASE_URL",
+            "postgresql+psycopg://yep:yep_test_password@127.0.0.1:5433/yep_test",
+        )
+    )
+    if url.database != "yep_test" or url.host not in {"localhost", "127.0.0.1"}:
+        raise RuntimeError("A local yep_test database is required.")
+    engine = create_engine(url)
+    with engine.connect() as conn, conn.begin() as outer, socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        with Session(bind=conn, join_transaction_mode="create_savepoint") as setup:
+            _, guardian = account(setup)
+            _, staff = account(setup, Role.OWNER_ADMIN)
+            offering = course(setup)
+            key = str(offering.id)
+            setup.commit()
+        guard = threading.Lock()
+
+        def session() -> Iterator[Session]:
+            with (
+                guard,
+                Session(
+                    bind=conn, expire_on_commit=False, join_transaction_mode="create_savepoint"
+                ) as tx,
+            ):
+                yield tx
+
+        app.dependency_overrides[get_db] = session
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False))
+
+        def stop() -> None:
+            sys.stdin.readline()
+            server.should_exit = True
+
+        threading.Thread(target=stop, daemon=True).start()
+        print(
+            json.dumps(
+                {
+                    "port": sock.getsockname()[1],
+                    "guardian": guardian.cookies["yep_session"],
+                    "staff": staff.cookies["yep_session"],
+                    "offering": key,
+                }
+            ),
+            flush=True,
+        )
+        try:
+            server.run(sockets=[sock])
+        finally:
+            app.dependency_overrides.pop(get_db)
+            outer.rollback()
+    engine.dispose()
+
+
+if __name__ == "__main__":
+    main()

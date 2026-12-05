@@ -9,6 +9,8 @@ __pycache__/
 htmlcov/
 node_modules/
 .next/
+.next-build/
+celerybeat-schedule*
 dist/
 playwright-report/
 test-results/
