@@ -1,1 +1,1 @@
-from test_families import db as db
+from tests.admissions.test_families import db as db

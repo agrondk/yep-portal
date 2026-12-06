@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateSchema, DropSchema
-from test_families import CHILD, PREFIX, account, household
 
 from app.core.database import Base
 from app.core.errors import AppError
@@ -26,6 +25,7 @@ from app.modules.catalog.models import (
     ProgramStatus,
 )
 from app.modules.core.models import Location, Organization, Role, RoleAssignment, ScopeType
+from tests.admissions.test_families import CHILD, PREFIX, account, household
 
 
 def course(db: Session, fee: FeeModel = FeeModel.FREE) -> Offering:

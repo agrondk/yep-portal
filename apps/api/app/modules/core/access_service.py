@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.security import generate_token, hash_password, hash_token
-from app.modules.core.auth_service import development_token, normalize_email
+from app.modules.core.auth_service import active_roles, development_token, normalize_email
 from app.modules.core.models import (
     Invitation,
     Role,
@@ -16,6 +16,7 @@ from app.modules.core.models import (
     User,
     UserStatus,
 )
+from app.modules.core.password_policy import validate_new_password
 
 
 def invite_user(
@@ -60,6 +61,8 @@ def accept_invitation(
     ):
         raise AppError("INVITATION_INVALID", "The invitation is invalid or has expired.", 400)
     user = db.scalar(select(User).where(User.email == invitation.email))
+    roles = active_roles(db, user.id) if user else []
+    validate_new_password(password, [*roles, invitation.role])
     if user is None:
         user = User(
             email=invitation.email,

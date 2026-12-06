@@ -17,6 +17,8 @@ from app.modules.catalog.router import router as catalog_router
 from app.modules.core.access_router import router as access_router
 from app.modules.core.auth_router import router as auth_router
 from app.modules.core.operations_router import router as operations_router
+from app.modules.learning.router import router as learning_router
+from app.modules.scheduling.router import router as scheduling_router
 from app.schemas import HealthResponse
 
 settings = get_settings()
@@ -34,6 +36,8 @@ register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
 app.include_router(admissions_router, prefix=settings.api_v1_prefix)
 app.include_router(workflow_router, prefix=settings.api_v1_prefix)
+app.include_router(scheduling_router, prefix=settings.api_v1_prefix)
+app.include_router(learning_router, prefix=settings.api_v1_prefix)
 app.include_router(access_router, prefix=settings.api_v1_prefix)
 app.include_router(operations_router, prefix=settings.api_v1_prefix)
 app.include_router(catalog_router, prefix=settings.api_v1_prefix)

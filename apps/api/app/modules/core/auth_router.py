@@ -35,6 +35,7 @@ from app.modules.core.auth_service import (
     verify_totp,
 )
 from app.modules.core.models import User
+from app.modules.core.password_policy import validate_new_password
 
 router = APIRouter(tags=["authentication"])
 
@@ -137,6 +138,7 @@ def forgot_password(
 @router.post("/auth/password/reset", response_model=MessageResponse)
 def reset_password(body: ResetPasswordRequest, db: Session = Depends(get_db)) -> MessageResponse:
     user = consume_token(db, raw_token=body.token, purpose="password_reset")
+    validate_new_password(body.password, active_roles(db, user.id))
     user.password_hash = hash_password(body.password)
     revoke_all_sessions(db, user.id)
     db.commit()

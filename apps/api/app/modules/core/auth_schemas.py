@@ -2,10 +2,12 @@ import uuid
 
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
+from app.modules.core.password_policy import GUARDIAN_MIN, PASSWORD_MAX
+
 
 class RegisterRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=GUARDIAN_MIN, max_length=PASSWORD_MAX)
     locale: str = "sq"
 
     @field_validator("locale")
@@ -31,7 +33,7 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(TokenRequest):
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=GUARDIAN_MIN, max_length=PASSWORD_MAX)
 
 
 class MfaVerifyRequest(BaseModel):

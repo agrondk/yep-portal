@@ -4,6 +4,7 @@ from datetime import date, datetime
 from pydantic import BaseModel, EmailStr, Field
 
 from app.modules.core.models import Role, ScopeType
+from app.modules.core.password_policy import GUARDIAN_MIN, PASSWORD_MAX
 
 
 class InvitationCreate(BaseModel):
@@ -15,7 +16,7 @@ class InvitationCreate(BaseModel):
 
 class InvitationAccept(BaseModel):
     token: str = Field(min_length=20)
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=GUARDIAN_MIN, max_length=PASSWORD_MAX)
     locale: str = Field(default="sq", pattern="^(sq|en)$")
 
 

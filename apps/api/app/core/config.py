@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     mfa_required_for_privileged: bool = True
     mfa_encryption_key: str = ""
     organization_timezone: str = "Europe/Belgrade"
+    attendance_lock_hours: int = Field(default=48, ge=0)
+    attendance_exclude_excused: bool = True
     default_locale: str = "sq"
 
 

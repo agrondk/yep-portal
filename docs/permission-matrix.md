@@ -2,14 +2,14 @@
 
 Generated from module permission declarations.
 
-| Role | M00 Foundation | M01 Catalog | M02 Families |
-| --- | --- | --- | --- |
-| `owner_admin` | `core.*` | `catalog.*` | `admissions.care.manage`, `admissions.export`, `admissions.household.invite`, `admissions.policy`, `admissions.review` |
-| `operations_coordinator` | `core.file.create`, `core.file.view`, `core.invitation.create`, `core.invitation.view`, `core.job.view`, `core.location.create`, `core.location.edit`, `core.location.view`, `core.user.create`, `core.user.edit`, `core.user.view` | `catalog.faq.create`, `catalog.faq.edit`, `catalog.faq.view`, `catalog.inquiry.assign`, `catalog.inquiry.transition`, `catalog.inquiry.view`, `catalog.offering.create`, `catalog.offering.edit`, `catalog.offering.view`, `catalog.program.confirm`, `catalog.program.create`, `catalog.program.edit`, `catalog.program.view`, `catalog.room.create`, `catalog.room.edit`, `catalog.room.view`, `catalog.trial.schedule`, `catalog.trial.transition`, `catalog.trial.view` | `admissions.care.manage`, `admissions.household.invite`, `admissions.review` |
-| `finance_officer` | `core.file.create`, `core.file.view`, `core.job.view`, `core.user.view` | `catalog.offering.view`, `catalog.program.confirm_price`, `catalog.program.view` | — |
-| `instructor` | `core.file.create`, `core.file.view` | — | — |
-| `marketing_coordinator` | — | — | — |
-| `guardian` | `core.file.create`, `core.file.view` | — | `admissions.family.manage` |
-| `student` | — | — | — |
-| `school_coordinator` | — | — | — |
-| `sponsor` | — | — | — |
+| Role | M00 Foundation | M01 Catalog | M02 Families | M03 Scheduling | M04 Learning |
+| --- | --- | --- | --- | --- | --- |
+| `owner_admin` | `core.*` | `catalog.*` | `admissions.care.manage`, `admissions.export`, `admissions.household.invite`, `admissions.policy`, `admissions.review` | `scheduling.cohort.edit`, `scheduling.cohort.view` | `learning.attendance.correct` |
+| `operations_coordinator` | `core.file.create`, `core.file.view`, `core.invitation.create`, `core.invitation.view`, `core.job.view`, `core.location.create`, `core.location.edit`, `core.location.view`, `core.user.create`, `core.user.edit`, `core.user.view` | `catalog.faq.create`, `catalog.faq.edit`, `catalog.faq.view`, `catalog.inquiry.assign`, `catalog.inquiry.transition`, `catalog.inquiry.view`, `catalog.offering.create`, `catalog.offering.edit`, `catalog.offering.view`, `catalog.program.confirm`, `catalog.program.create`, `catalog.program.edit`, `catalog.program.view`, `catalog.room.create`, `catalog.room.edit`, `catalog.room.view`, `catalog.trial.schedule`, `catalog.trial.transition`, `catalog.trial.view` | `admissions.care.manage`, `admissions.household.invite`, `admissions.review` | `scheduling.cohort.edit`, `scheduling.cohort.view` | `learning.attendance.correct` |
+| `finance_officer` | `core.file.create`, `core.file.view`, `core.job.view`, `core.user.view` | `catalog.offering.view`, `catalog.program.confirm_price`, `catalog.program.view` | — | — | — |
+| `instructor` | `core.file.create`, `core.file.view` | — | — | `scheduling.cohort.view` | `learning.session.record` |
+| `marketing_coordinator` | — | — | — | — | — |
+| `guardian` | `core.file.create`, `core.file.view` | — | `admissions.family.manage` | — | — |
+| `student` | — | — | — | — | — |
+| `school_coordinator` | — | — | — | — | — |
+| `sponsor` | — | — | — | — | — |

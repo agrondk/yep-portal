@@ -65,3 +65,21 @@ uv run mypy app
 uv run pytest
 ```
 
+## M04-A: attendance and lesson delivery (API)
+
+Use the **learning** section of the [local API documentation](http://127.0.0.1:8001/docs).
+Staff can create a one-off session for an existing cohort. Assigned instructors can list today's
+classes, open the roster, mark attendance in bulk, and finalize delivery. Delivery is separate
+from attendance: recording marks does not make a session delivered. The teaching record may
+reference a lesson plan from the same program. Staff can review and append reasoned attendance
+corrections within their scheduling scope. Original marks and delivered lesson records are immutable.
+
+Membership includes the joining date and excludes the leaving date. A child's attendance rate
+is **(present + late) / delivered sessions during membership**; an unmarked delivered session
+counts in the denominator, cancelled or moved sessions do not. Excused sessions are excluded
+unless `ATTENDANCE_EXCLUDE_EXCUSED=false`. A zero denominator returns no percentage.
+Guardians can read only their own household's child summaries, never teaching observations or
+correction reasons. The default instructor revision window is 48 hours after session end
+(`ATTENDANCE_LOCK_HOURS`); later changes to an existing mark require a staff correction.
+Initial marks may be entered late by an assigned instructor and retain their actual recording time.
+

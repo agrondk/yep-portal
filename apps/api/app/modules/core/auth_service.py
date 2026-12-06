@@ -42,6 +42,9 @@ def normalize_email(email: str) -> str:
 def register_guardian(
     db: Session, *, email: str, password: str, locale: str
 ) -> tuple[User, IssuedToken]:
+    from app.modules.core.password_policy import validate_new_password
+
+    validate_new_password(password, [Role.GUARDIAN])
     normalized = normalize_email(email)
     if db.scalar(select(User.id).where(User.email == normalized)) is not None:
         raise AppError(

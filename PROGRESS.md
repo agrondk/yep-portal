@@ -1,9 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M02 complete; database-backed guardian and staff workflows available locally
-- Next module: M03 (not started)
-- Last updated: 2026-12-05
+- Module: M03 scheduling, milestone A complete (database and API)
+- Next: M03-B recurring sessions, holidays, exceptions and conflict detection
+- Last updated: 2026-12-06
 
 ## Module status
 | Module | Status | Sub-steps done | Tests passing | Notes |
@@ -11,7 +11,8 @@
 | M00 Foundation | done | A, B, C, D, E | API health, migrations, Ruff, TypeScript and Next build passing | MinIO registry pull remains external blocker |
 | M01 Catalog & public site | done | A, B, C | 20 API tests, 2 Playwright tests, Ruff, mypy, TypeScript and Next build passing | Public catalog and staff workflows complete |
 | M02 Families and enrollment | done | A–E | 28 API tests; 3 Playwright tests; production web build | Two-connection seat contention, household isolation, waitlist promotion, consent, staff scope, and browser enrollment journey verified. Paid places await M06. |
-| M03–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
+| M03 Scheduling | in progress | A | 35 API tests pass; Ruff, mypy, web typecheck and Alembic schema check pass | Scoped cohorts, instructors and learner transfers. Sessions in B; calendars and screens in C. |
+| M04–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
 - Models: `apps/api/app/modules/core/models.py`
@@ -20,6 +21,8 @@
 - Audit actions: `docs/audit-actions.md`
 
 ## Decisions
+- 2026-12-06: Cohorts inherit location and partner from their offering. Capacity cannot exceed the offering or room limit. Only confirmed/active enrollments may join, with one current cohort per enrollment. Same-offering transfers and departures retain history; closing an enrollment releases its seat. Teaching assignments are date-bounded and require an existing instructor role covering the cohort.
+- M03-A verification: from `apps/api`, run `uv run alembic upgrade head` and `uv run pytest tests/scheduling` (migrate the separate postgres-test database first). Endpoints are under the scheduling tag in `/docs`.
 - 2026-12-05: A guardian account belongs to one household for the singular `/me/household` API. A household can contain multiple guardians and children. Archiving retains the child row. Invitation redemption requires a matching verified email. Scoped staff can access care notes separately from guardian profiles.
 - 2026-10-25: Used the master defaults: one EU VPS, portal subdomain, manual launch payments, configurable SMTP, Europe/Belgrade timezone, Albanian default locale.
 - 2026-10-25: Added a separate ephemeral PostgreSQL service on port 5433 for integration tests.

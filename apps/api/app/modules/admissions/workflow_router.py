@@ -30,6 +30,7 @@ from app.modules.admissions.router import Db, Family, family_for, scoped_child, 
 from app.modules.catalog.models import Offering
 from app.modules.catalog.service import public_offerings_statement
 from app.modules.core.models import Role, ScopeType
+from app.modules.scheduling.roster import close_enrollment_membership
 
 router = APIRouter(tags=["admissions"])
 Staff = Annotated[PermissionContext, Depends(require_permission("admissions.review"))]
@@ -406,6 +407,7 @@ def enrollment_action(key: UUID, body: s.RegisterAction, context: Staff, db: Db)
             row.status = "cancelled" if body.action == "cancel" else "transferred"
         w.activity(db, app, actor, "enrollment." + row.status, entity=key)
         if row.status in {"completed", "cancelled", "transferred"}:
+            close_enrollment_membership(db, key, actor)
             app.status = "closed"
             w.promote(db, offering)
     db.commit()

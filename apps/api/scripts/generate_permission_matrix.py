@@ -3,12 +3,17 @@ from pathlib import Path
 from app.modules.admissions.permissions import ADMISSIONS_PERMISSIONS
 from app.modules.catalog.permissions import CATALOG_PERMISSIONS
 from app.modules.core.permissions import CORE_PERMISSIONS
+from app.modules.learning.permissions import LEARNING_PERMISSIONS
+from app.modules.scheduling.permissions import SCHEDULING_PERMISSIONS
 
 
 def main() -> None:
     rows = ["# Permission matrix", "", "Generated from module permission declarations.", ""]
     rows.extend(
-        ["| Role | M00 Foundation | M01 Catalog | M02 Families |", "| --- | --- | --- | --- |"]
+        [
+            "| Role | M00 Foundation | M01 Catalog | M02 Families | M03 Scheduling | M04 Learning |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
     )
     for role, permissions in CORE_PERMISSIONS.items():
         value = ", ".join(f"`{item}`" for item in sorted(permissions)) or "—"
@@ -20,7 +25,14 @@ def main() -> None:
         family_value = (
             ", ".join(f"`{item}`" for item in sorted(ADMISSIONS_PERMISSIONS.get(role, ()))) or "—"
         )
-        rows.append(f"| `{role.value}` | {value} | {catalog_value} | {family_value} |")
+        scheduling = (
+            ", ".join(f"`{p}`" for p in sorted(SCHEDULING_PERMISSIONS.get(role, ()))) or "—"
+        )
+        learning = ", ".join(f"`{p}`" for p in sorted(LEARNING_PERMISSIONS.get(role, ()))) or "—"
+        rows.append(
+            f"| `{role.value}` | {value} | {catalog_value} | {family_value} "
+            f"| {scheduling} | {learning} |"
+        )
     path = Path(__file__).parents[3] / "docs" / "permission-matrix.md"
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
 

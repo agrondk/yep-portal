@@ -31,3 +31,17 @@ reordering and promotion. Automatic expiry and promotion use a system actor.
 Enrollment events cover creation, document receipt, confirmation, return to pending requirements,
 activation, completion, cancellation and transfer. Consent decisions are append-only; withdrawal
 adds a decision instead of changing history. Publication and renewal invitation/acceptance are audited.
+
+## M03-A Cohorts and rosters
+
+`cohort.created`, `cohort.edited`, `cohort.started`, `cohort.finished`, `cohort.cancelled`,
+`cohort.instructor_assigned`, `cohort.instructor_removed`, `learner.assigned`,
+`learner.transferred`, `learner.left`. Transfers reference both cohorts and the enrollment.
+Closing a cohort retains its roster history and revokes the teaching grants it issued.
+
+## M04-A Attendance and delivery
+
+`session.created` records a manually scheduled class. `attendance.recorded` records the
+original mark; `attendance.corrected` references an appended revision. `delivery.recorded`
+identifies who finalized what was actually taught. Audit events contain identifiers, not
+the free-text observations or correction reason. Correction reasons are in the staff log.
