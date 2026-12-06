@@ -6,6 +6,7 @@ import socket
 import sys
 import threading
 from collections.abc import Iterator
+from datetime import date, timedelta
 
 import uvicorn
 from sqlalchemy import create_engine
@@ -35,6 +36,8 @@ def main() -> None:
             _, guardian = account(setup)
             _, staff = account(setup, Role.OWNER_ADMIN)
             offering = course(setup)
+            offering.start_date = date.today() - timedelta(days=14)
+            offering.end_date = date.today() + timedelta(days=30)
             key = str(offering.id)
             setup.commit()
         guard = threading.Lock()

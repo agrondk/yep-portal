@@ -39,7 +39,15 @@ adds a decision instead of changing history. Publication and renewal invitation/
 `learner.transferred`, `learner.left`. Transfers reference both cohorts and the enrollment.
 Closing a cohort retains its roster history and revokes the teaching grants it issued.
 
+## M03-B and M03-C Scheduling
+
+M03 scheduling also records `rule.created`, `rule.changed`, `sessions.generated`,
+`session.created`, `session.cancelled`, `session.moved`, `session.replaced`, and
+`holiday.changed`. A room or instructor conflict override records
+`conflict.overridden` with the owner's reason.
+
 ## M04-A Attendance and delivery
+
 
 `session.created` records a manually scheduled class. `attendance.recorded` records the
 original mark; `attendance.corrected` references an appended revision. `delivery.recorded`

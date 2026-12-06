@@ -4,7 +4,7 @@ import {createInterface} from "node:readline";
 import path from "node:path";
 
 test("guardian and registrar complete a real PostgreSQL enrollment",async({browser,baseURL})=>{
- test.setTimeout(90000);
+ test.setTimeout(120000);
  const api=path.resolve("../api");
  const python=process.env.YEP_TEST_PYTHON??path.join(api,".venv",process.platform==="win32"?"Scripts/python.exe":"bin/python");
  const fixture=spawn(python,["tests/admissions/browser_fixture.py"],{cwd:api,env:{...process.env,PYTHONPATH:api},stdio:["pipe","pipe","pipe"]});
@@ -55,5 +55,33 @@ test("guardian and registrar complete a real PostgreSQL enrollment",async({brows
    }
    await expect(family.getByText("confirmed",{exact:true})).toBeVisible();
    await family.reload();await expect(family.getByText("confirmed",{exact:true})).toBeVisible();
+   // Continue from the actual enrollment to the staff timetable and family calendar.
+   await staff.goto("/en/schedule");await staff.getByText("Create class",{exact:true}).first().click();
+   const create=staff.locator("form").filter({has:staff.getByRole("button",{name:"Create class",exact:true})});
+   await create.getByRole("combobox").selectOption(config.offering);
+   await create.getByLabel("Class code").fill("Class B");await create.getByLabel("Capacity").fill("1");
+   await create.getByRole("button",{name:"Create class"}).click();
+   await expect(staff.getByRole("heading",{name:"Class B · planned"})).toBeVisible();
+   const from=new Date();from.setUTCDate(from.getUTCDate()+1);
+   const d=from.toISOString().slice(0,10);
+   const rule=staff.locator("form").filter({has:staff.getByRole("button",{name:"Add weekly rule"})});
+   await rule.getByRole("combobox").selectOption(String((from.getUTCDay()+6)%7));
+   await rule.getByLabel("Start",{exact:true}).fill("10:00");await rule.getByLabel("End",{exact:true}).fill("11:00");
+   await rule.getByLabel("From",{exact:true}).fill(d);await rule.getByLabel("Until",{exact:true}).fill(d);
+   await rule.getByRole("button",{name:"Add weekly rule"}).click();
+   await expect(staff.locator("summary").filter({hasText:"10:00–11:00"})).toBeVisible();
+   await staff.getByLabel("Generate from").fill(d);await staff.getByLabel("Generate through").fill(d);
+   await staff.getByRole("button",{name:"Generate sessions"}).click();
+   await expect(staff.getByRole("status")).toHaveText("Sessions created: 1");
+   await staff.getByLabel("Week of").fill(d);await expect(staff.locator("td .slot").getByText("Class B")).toBeVisible();
+   const ens=await family.evaluate(async({port})=>{
+     const res=await fetch("http://127.0.0.1:"+port+"/api/v1/me/enrollments",{credentials:"include"});return res.json();
+   },{port:config.port});
+   await staff.getByText("Manage class and roster",{exact:true}).click();
+   await staff.getByLabel("Confirmed enrollment ID").fill(ens[0].id);await staff.getByRole("button",{name:"Add learner"}).click();
+   await expect(staff.getByText("Remove learner",{exact:true})).toBeVisible();
+   await family.goto("/en/schedule");await expect(family.getByRole("heading",{name:"Family calendar"})).toBeVisible();await family.getByLabel("Week of").fill(d);
+   await expect(family.locator(".slot").getByText("Class B")).toBeVisible();
+   await expect(family.getByRole("heading",{name:"Cohort register"})).toHaveCount(0);
  }finally{fixture.stdin.end("\n");await Promise.all(contexts.map(c=>c.close()));}
 });

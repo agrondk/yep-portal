@@ -1,8 +1,8 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M03 scheduling, milestone A complete (database and API)
-- Next: M03-B recurring sessions, holidays, exceptions and conflict detection
+- Module: M03 scheduling complete (A–C), applied to local development.
+- Next: M04 remains paused; its existing M04-A migration is an ancestor of the M03 scheduling revisions.
 - Last updated: 2026-12-06
 
 ## Module status
@@ -11,8 +11,9 @@
 | M00 Foundation | done | A, B, C, D, E | API health, migrations, Ruff, TypeScript and Next build passing | MinIO registry pull remains external blocker |
 | M01 Catalog & public site | done | A, B, C | 20 API tests, 2 Playwright tests, Ruff, mypy, TypeScript and Next build passing | Public catalog and staff workflows complete |
 | M02 Families and enrollment | done | A–E | 28 API tests; 3 Playwright tests; production web build | Two-connection seat contention, household isolation, waitlist promotion, consent, staff scope, and browser enrollment journey verified. Paid places await M06. |
-| M03 Scheduling | in progress | A | 35 API tests pass; Ruff, mypy, web typecheck and Alembic schema check pass | Scoped cohorts, instructors and learner transfers. Sessions in B; calendars and screens in C. |
-| M04–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
+| M03 Scheduling | done | A, B, C | PostgreSQL scheduling tests and staff-to-family browser journey | Cohorts, rosters, recurring sessions, holidays, conflicts, exceptions, scoped calendars and change notifications. |
+| M04 Learning | paused | Existing A implementation | | No new M04 feature work in the M03 completion. |
+| M05–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
 - Models: `apps/api/app/modules/core/models.py`
@@ -39,6 +40,7 @@
 - Full authorization journeys still need dedicated PostgreSQL integration coverage beyond the current unit/smoke checks.
 
 ## Verification evidence
+- 2026-12-06: M03 complete on local PostgreSQL at revision `20261206_0013` with no schema drift. 41 API tests and 3 browser tests passed, including generation, role-scoped calendars, deduplicated change notices and a staff-to-family scheduling journey. Production web build passed.
 - 2026-12-05: Migrated a clean Compose test database through `20261205_0007` and upgraded the existing local development database from `20261101_0006`. Limited the foundation revision to its original tables so a fresh install can run the later catalog migrations. API pytest (22 tests), Ruff lint and formatting, strict mypy, OpenAPI client generation and frontend type checking passed. To repeat, start `postgres-test`, migrate its `yep_test` database on port 5433 with Alembic, and run `uv run pytest` from `apps/api`.
 - 2026-10-25: `python -m compileall -q apps/api/app apps/api/tests apps/api/alembic` passed.
 - 2026-10-25: Re-ran the compile check after M00-B; all auth source, tests and migrations passed syntax compilation.

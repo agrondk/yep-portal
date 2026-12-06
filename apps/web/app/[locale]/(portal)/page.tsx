@@ -12,6 +12,7 @@ export default async function Page() {
       {locale === "sq" ? "Hap prezantimin e regjistrimeve →" : "Open enrollment demo →"}
     </Link></div>
     <AdmissionsLinks/>
+    <div className="form-links"><Link href="/schedule">{locale==="sq"?"Hap orarin e klasave":"Open class schedule"} →</Link></div>
     <div className="grid">
       <article className="card"><div className="card-icon"><ShieldCheck/></div><h3>{t("foundation")}</h3><p>{t("foundationText")}</p></article>
       <article className="card"><div className="card-icon"><Database/></div><h3>PostgreSQL</h3><p>Structured, scoped records with append-only audit history.</p></article>

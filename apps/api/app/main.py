@@ -19,6 +19,7 @@ from app.modules.core.auth_router import router as auth_router
 from app.modules.core.operations_router import router as operations_router
 from app.modules.learning.router import router as learning_router
 from app.modules.scheduling.router import router as scheduling_router
+from app.modules.scheduling.timetable_router import router as timetable_router
 from app.schemas import HealthResponse
 
 settings = get_settings()
@@ -37,6 +38,7 @@ app.include_router(auth_router, prefix=settings.api_v1_prefix)
 app.include_router(admissions_router, prefix=settings.api_v1_prefix)
 app.include_router(workflow_router, prefix=settings.api_v1_prefix)
 app.include_router(scheduling_router, prefix=settings.api_v1_prefix)
+app.include_router(timetable_router, prefix=settings.api_v1_prefix)
 app.include_router(learning_router, prefix=settings.api_v1_prefix)
 app.include_router(access_router, prefix=settings.api_v1_prefix)
 app.include_router(operations_router, prefix=settings.api_v1_prefix)

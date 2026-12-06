@@ -121,7 +121,8 @@ def upgrade() -> None:
         sa.Column("corrected_by", sa.UUID(), nullable=False),
         sa.Column("corrected_at", sa.DateTime(timezone=True), nullable=False),
         sa.CheckConstraint(
-            "old_status in ('present','absent','late','excused') AND new_status in ('present','absent','late','excused')",
+            "old_status in ('present','absent','late','excused') AND "
+            "new_status in ('present','absent','late','excused')",
             name=op.f("ck_attendance_correction_valid_status"),
         ),
         sa.CheckConstraint(

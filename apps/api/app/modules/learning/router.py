@@ -4,8 +4,8 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy import Select, and_, func, or_, select, text
-from sqlalchemy.orm import Session, aliased
+from sqlalchemy import Select, and_, func, or_, select
+from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 
 from app.core import audit
@@ -26,7 +26,7 @@ from app.modules.learning.models import (
 from app.modules.learning.permissions import CORRECT, RECORD
 from app.modules.scheduling import router as scheduling
 from app.modules.scheduling.models import ClassSession, Cohort, CohortEnrollment, CohortInstructor
-from app.modules.scheduling.router import Db, Manager, write
+from app.modules.scheduling.router import Db, write
 
 router = APIRouter(tags=["learning"])
 Instructor = Annotated[PermissionContext, Depends(require_permission(RECORD))]
@@ -105,82 +105,9 @@ def assigned(
         row.status not in {"scheduled", "delivered"} or row.start_at > datetime.now(UTC)
     ):
         raise reject(
-            "Recording is only available for a class that has started and was not cancelled or moved."
+            "Recording is only available for a class that has started "
+            "and was not cancelled or moved."
         )
-    return row
-
-
-@router.post(
-    "/cohorts/{key}/sessions", dependencies=write, status_code=201, response_model=s.SessionView
-)
-def schedule_once(
-    key: UUID, body: s.SessionInput, request: Request, context: Manager, db: Db
-) -> ClassSession:
-    # Serialize one-off inserts so simultaneous cross-cohort bookings cannot miss one another.
-    db.execute(text("SELECT pg_advisory_xact_lock(74103, 1)"))
-    cohort = scheduling.get(db, context, key, manage=True)
-    scheduling.editable(cohort)
-    local = ZoneInfo(get_settings().organization_timezone)
-    day = body.start_at.astimezone(local).date()
-    offering = db.get_one(Offering, cohort.offering_id)
-    if (
-        not offering.start_date <= day <= offering.end_date
-        or body.end_at.astimezone(local).date() != day
-    ):
-        raise reject("Choose a single local day within the offering dates.")
-    if db.scalar(
-        select(ClassSession.id).where(
-            ClassSession.cohort_id == key, ClassSession.start_at == body.start_at
-        )
-    ):
-        raise reject("This cohort already has a session at this start time.")
-
-    def instructors(cohort_id: UUID) -> Select[UUID]:
-        return select(CohortInstructor.user_id).where(
-            CohortInstructor.cohort_id == cohort_id,
-            CohortInstructor.removed_at.is_(None),
-            CohortInstructor.valid_from <= day,
-            or_(CohortInstructor.valid_to.is_(None), CohortInstructor.valid_to >= day),
-        )
-
-    peer = aliased(CohortInstructor)
-    shared = (
-        select(peer.id)
-        .where(
-            peer.cohort_id == ClassSession.cohort_id,
-            peer.removed_at.is_(None),
-            peer.valid_from <= day,
-            or_(peer.valid_to.is_(None), peer.valid_to >= day),
-            peer.user_id.in_(instructors(key)),
-        )
-        .exists()
-    )
-    conflicts = [ClassSession.cohort_id == key, shared]
-    if cohort.room_id:
-        conflicts.append(ClassSession.room_id == cohort.room_id)
-    if db.scalar(
-        select(ClassSession.id)
-        .where(
-            ClassSession.status.in_(["scheduled", "delivered"]),
-            ClassSession.start_at < body.end_at,
-            ClassSession.end_at > body.start_at,
-            or_(*conflicts),
-        )
-        .limit(1)
-    ):
-        raise reject("The cohort, room or an assigned instructor is already booked.")
-    row = ClassSession(
-        cohort_id=key,
-        session_date=day,
-        start_at=body.start_at,
-        end_at=body.end_at,
-        room_id=cohort.room_id,
-        status="scheduled",
-    )
-    db.add(row)
-    db.flush()
-    event(db, context, request, row, "session.created", row.id)
-    db.commit()
     return row
 
 

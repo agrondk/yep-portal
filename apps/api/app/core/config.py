@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     organization_timezone: str = "Europe/Belgrade"
     attendance_lock_hours: int = Field(default=48, ge=0)
     attendance_exclude_excused: bool = True
+    schedule_notice_days: int = Field(default=7, ge=0, le=365)
     default_locale: str = "sq"
 
 

@@ -293,6 +293,9 @@ def instructors(key: UUID, context: Reader, db: Db) -> list[CohortInstructor]:
 def assign_instructor(
     key: UUID, body: s.InstructorInput, request: Request, context: Manager, db: Db
 ) -> CohortInstructor:
+    from app.modules.scheduling.timetable import check_assignment, lock
+
+    lock(db)
     row = get(db, context, key, manage=True)
     editable(row)
     # Do not turn arbitrary guardians into instructors via a roster write.
@@ -335,6 +338,7 @@ def assign_instructor(
         overlapping = overlapping.where(CohortInstructor.valid_from <= body.valid_to)
     if db.scalar(overlapping.limit(1)):
         raise conflict("Instructor already assigned in this period.")
+    check_assignment(db, row, body.user_id, body.valid_from, body.valid_to)
     now = datetime.now(UTC)
     grant = RoleAssignment(
         user_id=body.user_id,

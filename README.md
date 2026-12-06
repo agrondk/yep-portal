@@ -67,6 +67,8 @@ uv run pytest
 
 ## M04-A: attendance and lesson delivery (API)
 
+See also the [M03 class scheduling guide](docs/class-scheduling.md) for the shared session calendar.
+
 Use the **learning** section of the [local API documentation](http://127.0.0.1:8001/docs).
 Staff can create a one-off session for an existing cohort. Assigned instructors can list today's
 classes, open the roster, mark attendance in bulk, and finalize delivery. Delivery is separate

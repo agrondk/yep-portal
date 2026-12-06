@@ -11,7 +11,8 @@ def main() -> None:
     rows = ["# Permission matrix", "", "Generated from module permission declarations.", ""]
     rows.extend(
         [
-            "| Role | M00 Foundation | M01 Catalog | M02 Families | M03 Scheduling | M04 Learning |",
+            "| Role | M00 Foundation | M01 Catalog | M02 Families "
+            "| M03 Scheduling | M04 Learning |",
             "| --- | --- | --- | --- | --- | --- |",
         ]
     )

@@ -58,8 +58,12 @@ def deliver_outbox() -> int:
                     message = EmailMessage()
                     message["From"] = settings.smtp_from
                     message["To"] = row.recipient_email
-                    message["Subject"] = row.template_key
-                    message.set_content(str(row.payload))
+                    if row.template_key.startswith("schedule.") and "message" in row.payload:
+                        message["Subject"] = row.payload["subject"]
+                        message.set_content(row.payload["message"])
+                    else:
+                        message["Subject"] = row.template_key
+                        message.set_content(str(row.payload))
                     with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as smtp:
                         smtp.send_message(message)
                     row.status = "sent"
