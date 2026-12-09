@@ -1,24 +1,36 @@
-# Protecting main
+# Only @agrondk can merge to main
 
-The local JSON file is an import template, not an active GitHub rule. First review and
-merge the bootstrap PR once both CI jobs pass. Verify that `.github/CODEOWNERS` on
-`main` assigns every path to `@agrondk`. Then, as repository administrator, open
-[Rulesets](https://github.com/agrondk/yep-portal/settings/rules), select **New ruleset →
-Import a ruleset**, and import `.github/main-approval.ruleset.json`. Confirm that
-enforcement is **Active** and the bypass list is empty before saving. Do not replace
-unrelated rulesets. If this named rule already exists, inspect or update it instead.
+Contributors can open PRs. Only **@agrondk** (GitHub user ID **45521115**)
+can merge them, including PRs authored by @agrondk. The owner's merge is the
+approval. Another contributor cannot merge a PR even if the owner reviewed it.
 
-Confirm via the [effective rules on main](https://api.github.com/repos/agrondk/yep-portal/rules/branches/main):
-pull requests, code-owner review, dismissal of stale approvals, both GitHub Actions
-checks, no deletion, and no force pushes. As a behavioral check, open a test PR from a
-different contributor: it should wait for Agron's approval even after CI passes. A
-subsequent change to the diff should require fresh approval. No test push to main is needed.
+Two **active** GitHub rulesets must target `refs/heads/main`:
 
-After activation, even admins must use PRs. GitHub does not allow PR authors to approve
-their own PRs, so another contributor must author PRs that Agron will approve. Do not
-share the owner's credentials. Limit repository admin access: an administrator with
-permission to edit rules could disable this policy.
+| Import file | Rule | Bypass |
+| --- | --- | --- |
+| `.github/main-owner-merge.ruleset.json` | Restrict updates | Only user 45521115, **for pull requests only** |
+| `.github/main-approval.ruleset.json` | Require a PR, both up-to-date portal CI checks, resolved conversations; block deletion and force pushes | **Nobody**, including the owner |
 
-CI validates PRs without deployment credentials and repeats on approved main updates.
-No production host is configured by this change. When connecting hosting, deploy only
-the approved main revision, never a PR branch or an arbitrary ref.
+Keep these separate: the owner's exception to the update restriction must never
+allow skipping CI or pushing directly to main. Required review count is zero
+because authors cannot approve their own PR. CODEOWNERS requests reviews; it is
+not the merge restriction. Never add a whole role, app or team to either bypass list.
+
+## Activation and verification
+
+Committing JSON does not activate it. As repository administrator, import each
+file in [Settings → Rules → Rulesets](https://github.com/agrondk/yep-portal/settings/rules).
+Enable the owner-only gate first, then the CI gate. Do not remove unrelated
+protections. If the earlier "main - Agron approval and CI" rule was installed,
+replace its review requirement with the mandatory PR/CI configuration; leaving
+both review policies active will block owner-authored PRs.
+
+Check the [effective main rules](https://api.github.com/repos/agrondk/yep-portal/rules/branches/main)
+and inspect each ruleset's bypass list as admin. An ordinary collaborator should
+not be able to merge even a green PR. The owner should be able to merge a green,
+up-to-date PR (including their own) but not push directly or merge failing checks.
+No destructive test push is necessary. Anyone with authority to edit repository
+rules could change the policy; keep administrative access and owner credentials private.
+
+CI does not deploy to a production host. If hosting is configured later, deploy
+only the approved main revision.
