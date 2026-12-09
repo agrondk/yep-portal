@@ -80,6 +80,8 @@ def upload_file(
         raise AppError("SCOPE_REFS_INVALID", "Scope references must be valid JSON.", 400) from exc
     if not isinstance(scope_refs, dict):
         raise AppError("SCOPE_REFS_INVALID", "Expected a scope object.", 400)
+    if owner_entity_type == "learning_project":
+        raise AppError("FILE_OWNER_INVALID", "Upload through the project endpoint.", 400)
     if owner_entity_type in {"household", "child"}:
         scope_refs = family_file_scope(db, permission, owner_entity_type, owner_entity_id)
     elif "household" in scope_refs:
@@ -117,7 +119,7 @@ def file_url(
     db: Session = Depends(get_db),
 ) -> FileUrlResponse:
     row = db.get(FileObject, file_id)
-    if row is None or row.deleted_at is not None:
+    if row is None or row.deleted_at is not None or row.owner_entity_type == "learning_project":
         raise AppError("FILE_NOT_FOUND", "File not found.", 404)
     if row.owner_entity_type in {"household", "child"}:
         family_file_scope(db, permission, row.owner_entity_type, row.owner_entity_id)

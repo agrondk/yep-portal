@@ -85,3 +85,30 @@ correction reasons. The default instructor revision window is 48 hours after ses
 (`ATTENDANCE_LOCK_HOURS`); later changes to an existing mark require a staff correction.
 Initial marks may be entered late by an assigned instructor and retain their actual recording time.
 
+## M04-B: curriculum and learner records (API)
+
+Open the **learning** section of the [local API documentation](http://127.0.0.1:8001/docs#/learning).
+Staff manage program objectives and sequenced bilingual lesson plans. Assigned instructors and
+scoped staff can record progress, keep private notes, publish or withdraw bilingual feedback,
+raise and resolve follow-ups, and attach private files to projects. Guardians can read published
+feedback and shared projects only for their own children. Project visibility defaults to staff.
+Protected uploads use the configured private S3-compatible bucket. A visibility change blocks
+new guardian URLs immediately; previously signed URLs expire after `FILE_URL_TTL_SECONDS`.
+
+Migration: from `apps/api`, run `uv run alembic upgrade head`. On the separate migrated
+test database, run `uv run pytest tests/learning`.
+
+## M04-C/D: certificates, reports and the learning workspace
+
+Open **Learning workspace** from the dashboard ([Shqip](http://127.0.0.1:3000/sq/learning)
+or [English](http://127.0.0.1:3000/en/learning)). Instructors can mark their roster, finalize a
+lesson, record progress and publish feedback. Families see attendance, published feedback,
+shared projects and certificates only for their own children.
+
+Staff choose a class to manage curriculum, correct marks or download its Albanian monthly
+report. To issue a certificate, save the offering's bilingual wording, attendance threshold
+and required objectives, complete the enrollment in Admissions, then issue it in Learning.
+Certificates retain the wording used at issuance. Public verification returns only status,
+initials, program and issue date. Revocation disables further PDF downloads; check previously
+saved copies against the verifier. These PDFs do not depend on MinIO.
+

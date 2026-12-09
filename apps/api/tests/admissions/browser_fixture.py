@@ -6,7 +6,8 @@ import socket
 import sys
 import threading
 from collections.abc import Iterator
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 import uvicorn
 from sqlalchemy import create_engine
@@ -39,6 +40,26 @@ def main() -> None:
             offering.start_date = date.today() - timedelta(days=14)
             offering.end_date = date.today() + timedelta(days=30)
             key = str(offering.id)
+            extra: dict[str, str] = {}
+            if "--learning" in sys.argv:
+                from tests.admissions.test_workflow import post
+                from tests.learning.test_attendance import classroom
+
+                app.dependency_overrides[get_db] = lambda: setup
+                try:
+                    staff, instructor, guardian, group, _, today = classroom.__wrapped__(setup)
+                    start = datetime.combine(today, time(0, 0), ZoneInfo("Europe/Belgrade"))
+                    post(
+                        staff,
+                        f"/cohorts/{group}/sessions",
+                        {
+                            "start_at": start.isoformat(),
+                            "end_at": (start + timedelta(minutes=45)).isoformat(),
+                        },
+                    )
+                    extra = {"instructor": instructor.cookies["yep_session"]}
+                finally:
+                    app.dependency_overrides.pop(get_db)
             setup.commit()
         guard = threading.Lock()
 
@@ -66,6 +87,7 @@ def main() -> None:
                     "guardian": guardian.cookies["yep_session"],
                     "staff": staff.cookies["yep_session"],
                     "offering": key,
+                    **extra,
                 }
             ),
             flush=True,

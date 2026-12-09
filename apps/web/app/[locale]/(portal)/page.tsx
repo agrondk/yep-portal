@@ -12,6 +12,7 @@ export default async function Page() {
       {locale === "sq" ? "Hap prezantimin e regjistrimeve →" : "Open enrollment demo →"}
     </Link></div>
     <AdmissionsLinks/>
+    <div className="form-links"><Link href="/learning">{locale==="sq"?"Hap hapësirën mësimore":"Open learning workspace"} →</Link></div>
     <div className="form-links"><Link href="/schedule">{locale==="sq"?"Hap orarin e klasave":"Open class schedule"} →</Link></div>
     <div className="grid">
       <article className="card"><div className="card-icon"><ShieldCheck/></div><h3>{t("foundation")}</h3><p>{t("foundationText")}</p></article>

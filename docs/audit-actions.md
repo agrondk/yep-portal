@@ -53,3 +53,7 @@ M03 scheduling also records `rule.created`, `rule.changed`, `sessions.generated`
 original mark; `attendance.corrected` references an appended revision. `delivery.recorded`
 identifies who finalized what was actually taught. Audit events contain identifiers, not
 the free-text observations or correction reason. Correction reasons are in the staff log.
+
+M04-C records `completion_rule.saved`, `certificate.issued`, `certificate.revoked` and
+`report.generated`. Repeating issuance for an existing enrollment or revoking an already
+revoked certificate does not create another transition. Revocation reasons stay private.

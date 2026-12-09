@@ -1,9 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M03 scheduling complete (A–C), applied to local development.
-- Next: M04 remains paused; its existing M04-A migration is an ancestor of the M03 scheduling revisions.
-- Last updated: 2026-12-06
+- Module: M04 Learning — A through D implemented and applied locally.
+- Next: No subsequent module started. Live storage for project attachments remains unverified.
+- Last updated: 2026-12-09
 
 ## Module status
 | Module | Status | Sub-steps done | Tests passing | Notes |
@@ -12,7 +12,7 @@
 | M01 Catalog & public site | done | A, B, C | 20 API tests, 2 Playwright tests, Ruff, mypy, TypeScript and Next build passing | Public catalog and staff workflows complete |
 | M02 Families and enrollment | done | A–E | 28 API tests; 3 Playwright tests; production web build | Two-connection seat contention, household isolation, waitlist promotion, consent, staff scope, and browser enrollment journey verified. Paid places await M06. |
 | M03 Scheduling | done | A, B, C | PostgreSQL scheduling tests and staff-to-family browser journey | Cohorts, rosters, recurring sessions, holidays, conflicts, exceptions, scoped calendars and change notifications. |
-| M04 Learning | paused | Existing A implementation | | No new M04 feature work in the M03 completion. |
+| M04 Learning | implemented locally | A–D | PostgreSQL, rendered PDFs and instructor-to-guardian browser journey | Includes certificates, monthly reports and role-specific screens. Live project uploads depend on private S3/MinIO. |
 | M05–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
@@ -22,6 +22,7 @@
 - Audit actions: `docs/audit-actions.md`
 
 ## Decisions
+- 2026-12-08: Curriculum changes require an organization-wide or matching program staff grant; assigned instructors and local staff can read their cohorts' curriculum. Only published feedback and guardian-visible projects are returned to the child's family. Project file links recheck visibility before issuing a short-lived private URL. Tests use simulated object storage; the configured MinIO registry returned HTTP 401.
 - 2026-12-06: Cohorts inherit location and partner from their offering. Capacity cannot exceed the offering or room limit. Only confirmed/active enrollments may join, with one current cohort per enrollment. Same-offering transfers and departures retain history; closing an enrollment releases its seat. Teaching assignments are date-bounded and require an existing instructor role covering the cohort.
 - M03-A verification: from `apps/api`, run `uv run alembic upgrade head` and `uv run pytest tests/scheduling` (migrate the separate postgres-test database first). Endpoints are under the scheduling tag in `/docs`.
 - 2026-12-05: A guardian account belongs to one household for the singular `/me/household` API. A household can contain multiple guardians and children. Archiving retains the child row. Invitation redemption requires a matching verified email. Scoped staff can access care notes separately from guardian profiles.
@@ -40,6 +41,8 @@
 - Full authorization journeys still need dedicated PostgreSQL integration coverage beyond the current unit/smoke checks.
 
 ## Verification evidence
+- 2026-12-09: Local PostgreSQL reached `20261209_0015` with no schema drift. All 46 API tests and all 4 browser tests passed. Tested certificate eligibility, access scope, wording snapshots, verification and revocation; rendered and inspected both Albanian PDFs. The production web build passed. The instructor/guardian browser journey confirmed drafts and private notes are not shown to families.
+- 2026-12-08: Applied M04-B revision `20261208_0014` to the local `yep` database; Alembic reported no schema drift. All 44 API tests passed against separate PostgreSQL, including household isolation, feedback withdrawal and project file visibility. Ruff, strict mypy and web typechecking passed. Local API readiness and learning OpenAPI routes were verified.
 - 2026-12-06: M03 complete on local PostgreSQL at revision `20261206_0013` with no schema drift. 41 API tests and 3 browser tests passed, including generation, role-scoped calendars, deduplicated change notices and a staff-to-family scheduling journey. Production web build passed.
 - 2026-12-05: Migrated a clean Compose test database through `20261205_0007` and upgraded the existing local development database from `20261101_0006`. Limited the foundation revision to its original tables so a fresh install can run the later catalog migrations. API pytest (22 tests), Ruff lint and formatting, strict mypy, OpenAPI client generation and frontend type checking passed. To repeat, start `postgres-test`, migrate its `yep_test` database on port 5433 with Alembic, and run `uv run pytest` from `apps/api`.
 - 2026-10-25: `python -m compileall -q apps/api/app apps/api/tests apps/api/alembic` passed.

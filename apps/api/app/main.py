@@ -17,7 +17,9 @@ from app.modules.catalog.router import router as catalog_router
 from app.modules.core.access_router import router as access_router
 from app.modules.core.auth_router import router as auth_router
 from app.modules.core.operations_router import router as operations_router
+from app.modules.learning.completion_router import router as completion_router
 from app.modules.learning.router import router as learning_router
+from app.modules.learning.work_router import router as learning_work_router
 from app.modules.scheduling.router import router as scheduling_router
 from app.modules.scheduling.timetable_router import router as timetable_router
 from app.schemas import HealthResponse
@@ -40,6 +42,8 @@ app.include_router(workflow_router, prefix=settings.api_v1_prefix)
 app.include_router(scheduling_router, prefix=settings.api_v1_prefix)
 app.include_router(timetable_router, prefix=settings.api_v1_prefix)
 app.include_router(learning_router, prefix=settings.api_v1_prefix)
+app.include_router(completion_router, prefix=settings.api_v1_prefix)
+app.include_router(learning_work_router, prefix=settings.api_v1_prefix)
 app.include_router(access_router, prefix=settings.api_v1_prefix)
 app.include_router(operations_router, prefix=settings.api_v1_prefix)
 app.include_router(catalog_router, prefix=settings.api_v1_prefix)
