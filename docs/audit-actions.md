@@ -57,3 +57,11 @@ the free-text observations or correction reason. Correction reasons are in the s
 M04-C records `completion_rule.saved`, `certificate.issued`, `certificate.revoked` and
 `report.generated`. Repeating issuance for an existing enrollment or revoking an already
 revoked certificate does not create another transition. Revocation reasons stay private.
+
+M05 records partner creation, updates, status changes, archives, contact changes and
+activities; proposal creation, editing, sending, versioning, rejection, acceptance and PDF
+generation; and agreement creation, edits, signatures, activation, draft disposal and ending.
+Roster preview and commit events reference the batch and partner, not names or birth dates.
+Session decisions are recorded as `session.confirmed`, `session.disputed` or
+`session.confirmed_by_staff`. Offline decisions require a reason. Retrying an already
+completed activation, import or confirmation does not create a second transition.

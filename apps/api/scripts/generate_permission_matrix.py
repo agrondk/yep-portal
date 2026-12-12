@@ -4,6 +4,7 @@ from app.modules.admissions.permissions import ADMISSIONS_PERMISSIONS
 from app.modules.catalog.permissions import CATALOG_PERMISSIONS
 from app.modules.core.permissions import CORE_PERMISSIONS
 from app.modules.learning.permissions import LEARNING_PERMISSIONS
+from app.modules.partners.permissions import PARTNER_PERMISSIONS
 from app.modules.scheduling.permissions import SCHEDULING_PERMISSIONS
 
 
@@ -12,8 +13,8 @@ def main() -> None:
     rows.extend(
         [
             "| Role | M00 Foundation | M01 Catalog | M02 Families "
-            "| M03 Scheduling | M04 Learning |",
-            "| --- | --- | --- | --- | --- | --- |",
+            "| M03 Scheduling | M04 Learning | M05 Partners |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
         ]
     )
     for role, permissions in CORE_PERMISSIONS.items():
@@ -30,9 +31,10 @@ def main() -> None:
             ", ".join(f"`{p}`" for p in sorted(SCHEDULING_PERMISSIONS.get(role, ()))) or "—"
         )
         learning = ", ".join(f"`{p}`" for p in sorted(LEARNING_PERMISSIONS.get(role, ()))) or "—"
+        partners = ", ".join(f"`{p}`" for p in sorted(PARTNER_PERMISSIONS.get(role, ()))) or "—"
         rows.append(
             f"| `{role.value}` | {value} | {catalog_value} | {family_value} "
-            f"| {scheduling} | {learning} |"
+            f"| {scheduling} | {learning} | {partners} |"
         )
     path = Path(__file__).parents[3] / "docs" / "permission-matrix.md"
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")

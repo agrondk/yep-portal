@@ -163,6 +163,7 @@ def edit_child(
     child = get_child(child_id, context, db)
     for key, value in body.model_dump().items():
         setattr(child, key, value)
+    assert child.household_id is not None  # get_child checked the authenticated household.
     event(db, request, context.auth.user.id, "child.edited", child.id, child.household_id)
     db.commit()
     return child
@@ -172,6 +173,7 @@ def edit_child(
 def archive_child(child_id: UUID, request: Request, context: Family, db: Db) -> Response:
     child = get_child(child_id, context, db)
     child.archived_at = datetime.now(UTC)
+    assert child.household_id is not None
     event(db, request, context.auth.user.id, "child.archived", child.id, child.household_id)
     db.commit()
     return Response(status_code=204)
