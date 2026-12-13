@@ -20,6 +20,8 @@ from app.modules.core.operations_router import router as operations_router
 from app.modules.learning.completion_router import router as completion_router
 from app.modules.learning.router import router as learning_router
 from app.modules.learning.work_router import router as learning_work_router
+from app.modules.partners import document, quotes, rosters, school
+from app.modules.partners import router as partner_crm
 from app.modules.scheduling.router import router as scheduling_router
 from app.modules.scheduling.timetable_router import router as timetable_router
 from app.schemas import HealthResponse
@@ -42,6 +44,8 @@ app.include_router(workflow_router, prefix=settings.api_v1_prefix)
 app.include_router(scheduling_router, prefix=settings.api_v1_prefix)
 app.include_router(timetable_router, prefix=settings.api_v1_prefix)
 app.include_router(learning_router, prefix=settings.api_v1_prefix)
+for module in (partner_crm, quotes, document, rosters, school):
+    app.include_router(module.router, prefix=settings.api_v1_prefix)
 app.include_router(completion_router, prefix=settings.api_v1_prefix)
 app.include_router(learning_work_router, prefix=settings.api_v1_prefix)
 app.include_router(access_router, prefix=settings.api_v1_prefix)

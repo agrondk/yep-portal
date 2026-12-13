@@ -162,7 +162,11 @@ def directory_allowed(ctx: PermissionContext, child: Child, db: Session) -> bool
         a.role in {Role.OWNER_ADMIN, Role.OPERATIONS_COORDINATOR}
         and (
             (a.scope_type == ScopeType.ORGANIZATION and a.scope_id is None)
-            or (a.scope_type == ScopeType.HOUSEHOLD and a.scope_id == child.household_id)
+            or (
+                a.scope_type == ScopeType.HOUSEHOLD
+                and a.scope_id is not None
+                and a.scope_id == child.household_id
+            )
         )
         for a in ctx.assignments
     ):

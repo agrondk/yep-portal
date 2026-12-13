@@ -31,7 +31,7 @@ class Guardian(Base, TimestampMixin):
 class Child(Base, TimestampMixin):
     __tablename__ = "child"
     id: Mapped[uuid.UUID] = uuid_pk()
-    household_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("household.id"), index=True)
+    household_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("household.id"), index=True)
     first_name: Mapped[str] = mapped_column(String(120))
     last_name: Mapped[str] = mapped_column(String(120))
     date_of_birth: Mapped[date]
@@ -168,7 +168,7 @@ class Enrollment(Base, TimestampMixin):
     id: Mapped[uuid.UUID] = uuid_pk()
     child_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("child.id"), index=True)
     offering_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("offering.id"), index=True)
-    offer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("offer.id"), unique=True)
+    offer_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("offer.id"), unique=True)
     status: Mapped[str]
     pending_reasons: Mapped[list[str]] = mapped_column(ARRAY(String()))
     documents_received: Mapped[list[str]] = mapped_column(ARRAY(String()))
