@@ -548,8 +548,12 @@ def institutional(
                 totals,
                 strict=True,
             ):
-                item.program_id, item.partner_id, item.session_ids = price.program_id, partner.id, ids
-                item.tax_rate, item.tax_amount, item.line_total = rate, tx, ttl
+                item.program_id = price.program_id
+                item.partner_id = partner.id
+                item.session_ids = ids
+                item.tax_rate = rate
+                item.tax_amount = tx
+                item.line_total = ttl
                 item.price_snapshot = {
                     **item.price_snapshot,
                     "promo": promo,
