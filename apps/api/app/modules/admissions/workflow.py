@@ -263,8 +263,9 @@ def current_documents(db: Session) -> list[ConsentDocument]:
 
 
 def payment_satisfied(db: Session, enrollment: Enrollment) -> bool:
-    """M06 integration point: paid places stay pending until billing confirms payment."""
-    return enrollment.funding in {"free", "sponsored"}
+    from app.modules.finance.billing_hooks import is_payment_requirement_satisfied
+
+    return is_payment_requirement_satisfied(db,enrollment.id)
 
 
 def recompute_current(db: Session, actor: UUID | None) -> None:

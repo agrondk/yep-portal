@@ -1,6 +1,7 @@
 from app.modules.admissions.permissions import ADMISSIONS_PERMISSIONS
 from app.modules.catalog.permissions import CATALOG_PERMISSIONS
 from app.modules.core.models import Role
+from app.modules.finance.permissions import FINANCE_PERMISSIONS
 from app.modules.learning.permissions import LEARNING_PERMISSIONS
 from app.modules.partners.permissions import PARTNER_PERMISSIONS
 from app.modules.scheduling.permissions import SCHEDULING_PERMISSIONS
@@ -40,5 +41,6 @@ def role_allows(role: Role, permission: str) -> bool:
     allowed |= SCHEDULING_PERMISSIONS.get(role, frozenset())
     allowed |= LEARNING_PERMISSIONS.get(role, frozenset())
     allowed |= PARTNER_PERMISSIONS.get(role, frozenset())
+    allowed |= FINANCE_PERMISSIONS.get(role, frozenset())
     module = permission.split(".", 1)[0]
     return permission in allowed or f"{module}.*" in allowed

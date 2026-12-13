@@ -164,6 +164,3 @@ def summary(context: School, db: Db) -> list[dict[str, Any]]:
     return result
 
 
-@router.get("/school/me/invoices")
-def invoices(context: School) -> dict[str, Any]:
-    return {"available": False, "module": "M06", "items": []}

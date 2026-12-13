@@ -65,3 +65,9 @@ Roster preview and commit events reference the batch and partner, not names or b
 Session decisions are recorded as `session.confirmed`, `session.disputed` or
 `session.confirmed_by_staff`. Offline decisions require a reason. Retrying an already
 completed activation, import or confirmation does not create a second transition.
+
+M06-A records `account.created`, `party.created`, `document.created` and
+`document.edited`. Issuance records `numbering.reserved` and `document.issued`
+in the same database transaction as the number and financial snapshot. Retrying the
+issue action returns the issued document without consuming a new number. Audit
+events contain identifiers, not bank details, tax numbers or line descriptions.

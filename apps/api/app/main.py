@@ -17,6 +17,8 @@ from app.modules.catalog.router import router as catalog_router
 from app.modules.core.access_router import router as access_router
 from app.modules.core.auth_router import router as auth_router
 from app.modules.core.operations_router import router as operations_router
+from app.modules.finance import billing, portal, settlement
+from app.modules.finance.router import router as finance_router
 from app.modules.learning.completion_router import router as completion_router
 from app.modules.learning.router import router as learning_router
 from app.modules.learning.work_router import router as learning_work_router
@@ -39,6 +41,9 @@ app.add_middleware(RequestIdMiddleware)
 app.add_middleware(IdempotencyMiddleware)
 register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
+app.include_router(finance_router, prefix=settings.api_v1_prefix)
+for ledger_module in (billing, portal, settlement):
+    app.include_router(ledger_module.router, prefix=settings.api_v1_prefix)
 app.include_router(admissions_router, prefix=settings.api_v1_prefix)
 app.include_router(workflow_router, prefix=settings.api_v1_prefix)
 app.include_router(scheduling_router, prefix=settings.api_v1_prefix)
