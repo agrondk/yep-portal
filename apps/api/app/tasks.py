@@ -10,6 +10,37 @@ from app.modules.core.models import JobRun, OutboxMessage
 from app.worker import celery_app
 
 
+@celery_app.task(name="app.tasks.refresh_ledger")  # type: ignore[misc]
+def refresh_ledger() -> int:
+    from app.modules.finance.models import FinancialDocument
+    from app.modules.finance.settlement import refresh
+
+    with SessionLocal.begin() as db:
+        started = datetime.now(UTC)
+        count = 0
+        for d in db.scalars(
+            select(FinancialDocument)
+            .where(
+                FinancialDocument.type == "customer_invoice",
+                FinancialDocument.status.in_(["issued", "overdue", "partially_paid"]),
+            )
+            .order_by(FinancialDocument.id)
+            .with_for_update()
+        ):
+            refresh(db, d)
+            count += 1
+        db.add(
+            JobRun(
+                job_name="refresh_ledger",
+                started_at=started,
+                finished_at=datetime.now(UTC),
+                outcome="succeeded",
+                detail={"checked": count},
+            )
+        )
+        return count
+
+
 @celery_app.task(name="app.tasks.expire_offers")  # type: ignore[misc]
 def expire_offers() -> int:
     from app.modules.admissions.workflow import expire_due, now, recompute_current

@@ -319,6 +319,9 @@ def deliver(
     row.status = "delivered"
     db.flush()
     event(db, context, request, row, "delivery.recorded", record.id)
+    from app.modules.staff.payroll import on_delivery
+
+    on_delivery(db, record, row)
     db.commit()
     return record
 

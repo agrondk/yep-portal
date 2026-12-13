@@ -41,6 +41,9 @@ def main() -> None:
             offering.end_date = date.today() + timedelta(days=30)
             key = str(offering.id)
             extra: dict[str, str] = {}
+            if "--staff" in sys.argv:
+                teacher, _ = account(setup, Role.INSTRUCTOR)
+                extra["teacherId"] = str(teacher.id)
             if "--learning" in sys.argv:
                 from tests.admissions.test_workflow import post
                 from tests.learning.test_attendance import classroom

@@ -8,6 +8,8 @@ export function AdmissionsLinks(){
  const [roles,setRoles]=useState<string[]>([]);
  useEffect(()=>{fetch(API_URL+"/me",{credentials:"include"}).then(r=>r.ok?r.json():null).then(d=>setRoles(d?.roles??[])).catch(()=>{})},[]);
  return <nav className="form-links" aria-label={sq?"Pranimet":"Admissions"}>
+ {roles.some(r=>["owner_admin","operations_coordinator","finance_officer","instructor"].includes(r))&&<Link href="/staff">{sq?"Stafi dhe orët":"Staff and hours"} →</Link>}
+ {roles.some(r=>["owner_admin","finance_officer","guardian","school_coordinator"].includes(r))&&<Link href="/finance">{sq?"Faturat dhe pagesat":"Invoices and payments"} →</Link>}
  {roles.some(r=>["owner_admin","operations_coordinator","school_coordinator"].includes(r))&&<Link href="/partners">{sq?"Shkollat dhe partnerët":"Schools and partners"} →</Link>}
  {roles.includes("guardian")&&<Link href="/family">{sq?"Familja ime dhe regjistrimet":"My family and enrollments"} →</Link>}
  {roles.some(r=>["owner_admin","operations_coordinator"].includes(r))&&<Link href="/admin/admissions">{sq?"Menaxhimi i pranimeve":"Admissions desk"} →</Link>}</nav>

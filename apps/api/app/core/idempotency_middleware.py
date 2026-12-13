@@ -7,6 +7,7 @@ from sqlalchemy import select
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import StreamingResponse
 
+from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.core.idempotency import replay_or_none, save_response
 from app.core.security import hash_token
@@ -22,6 +23,10 @@ class IdempotencyMiddleware(BaseHTTPMiddleware):
         if request.method != "POST" or not key or not token:
             return await call_next(request)
         route = request.url.path
+        # Ledger writes enforce their invariants in the posting transaction. Never
+        # replay financial responses from this cache ahead of authentication and scope.
+        if route.startswith(get_settings().api_v1_prefix + "/finance/"):
+            return await call_next(request)
         with SessionLocal() as db:
             session = db.scalar(
                 select(UserSession).where(UserSession.token_hash == hash_token(token))
