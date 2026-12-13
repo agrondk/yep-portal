@@ -238,7 +238,13 @@ def save_draft(
         (ln.quantity * ln.unit_price).quantize(CENT, rounding=ROUND_HALF_UP) - ln.discount_amount
         for ln in body.lines
     ]
-    total = sum(amounts, Decimal("0.00"))
+    # Source-specific billing snapshots its own contract/sponsor tax treatment.
+    # Manual invoices use the organization's explicitly confirmed rate.
+    from app.modules.finance.billing import rate_for
+
+    rate = rate_for(db, p.organization_id) if commit else Decimal(0)
+    taxes = [(amount * rate / 100).quantize(CENT, rounding=ROUND_HALF_UP) for amount in amounts]
+    total = sum(amounts, Decimal("0.00")) + sum(taxes)
     if min(amounts) < 0 or total > Decimal("9999999999.99"):
         raise problem("A line discount exceeds its price or the invoice exceeds the ledger limit.")
     if body.installments and sum(i.amount for i in body.installments) != total:
@@ -261,15 +267,15 @@ def save_draft(
     if not creating:
         for model in (DocumentLine, Installment):
             db.execute(delete(model).where(model.document_id == row.id))
-    for pos, (line, amount) in enumerate(zip(body.lines, amounts, strict=True), 1):
+    for pos, (line, amount, tax) in enumerate(zip(body.lines, amounts, taxes, strict=True), 1):
         db.add(
             DocumentLine(
                 document_id=row.id,
                 position=pos,
                 **line.model_dump(),
-                tax_rate=0,
-                tax_amount=0,
-                line_total=amount,
+                tax_rate=rate,
+                tax_amount=tax,
+                line_total=amount + tax,
                 price_snapshot=line.model_dump(mode="json"),
             )
         )
@@ -342,3 +348,7 @@ def post_document(
     log(db, ctx, request, "numbering.reserved", row.id, org)
     log(db, ctx, request, "document.issued", row.id, org)
     db.flush()
+    if row.type == "customer_invoice":
+        from app.modules.finance.settlement import refresh
+
+        refresh(db, row)

@@ -50,12 +50,23 @@ router = APIRouter(prefix="/finance", tags=["billing"])
 
 
 @router.get("/setup")
-def setup(db:Db,ctx:Staff)->dict[str,Any]:
+def setup(db: Db, ctx: Staff) -> dict[str, Any]:
     from app.modules.core.models import Organization
-    return {"organizations":[{"id":o.id,"name":o.name} for o in db.scalars(
-        select(Organization).where(Organization.id.in_(organizations(ctx))))],
-        "offerings":[{"id":o.id,"name":o.title_en or o.title_sq or o.slug} for o in db.scalars(
-            select(Offering).join(Location,Location.id==Offering.location_id).where(Location.organization_id.in_(organizations(ctx))))]}
+
+    return {
+        "organizations": [
+            {"id": o.id, "name": o.name}
+            for o in db.scalars(select(Organization).where(Organization.id.in_(organizations(ctx))))
+        ],
+        "offerings": [
+            {"id": o.id, "name": o.title_en or o.title_sq or o.slug}
+            for o in db.scalars(
+                select(Offering)
+                .join(Location, Location.id == Offering.location_id)
+                .where(Location.organization_id.in_(organizations(ctx)))
+            )
+        ],
+    }
 
 
 def linked(db: Session, org: UUID, kind: str, ref: UUID, name: str) -> Party:
@@ -548,8 +559,12 @@ def institutional(
                 totals,
                 strict=True,
             ):
-                item.program_id, item.partner_id, item.session_ids = price.program_id, partner.id, ids
-                item.tax_rate, item.tax_amount, item.line_total = rate, tx, ttl
+                item.program_id = price.program_id
+                item.partner_id = partner.id
+                item.session_ids = ids
+                item.tax_rate = rate
+                item.tax_amount = tx
+                item.line_total = ttl
                 item.price_snapshot = {
                     **item.price_snapshot,
                     "promo": promo,

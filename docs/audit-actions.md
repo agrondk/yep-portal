@@ -71,3 +71,13 @@ M06-A records `account.created`, `party.created`, `document.created` and
 in the same database transaction as the number and financial snapshot. Retrying the
 issue action returns the issued document without consuming a new number. Audit
 events contain identifiers, not bank details, tax numbers or line descriptions.
+
+M06-B–E adds `payment.recorded|allocated|reversed`, `refund.requested|approved|paid`,
+`document.credited|voided`, `account.transferred`, `discount.created|approved|applied`,
+`tax_setting.changed`, `fee_schedule.created`, `funding.committed`, and
+`institutional_billing.previewed|committed`. Payment idempotency and audit records
+share the posting transaction; retrying a successful request does not post again.
+
+M07 records `staff.created|edited|ended`, `qualification.changed`, `availability.changed`,
+`rate.changed`, `timesheet.submitted|approved|rejected`, `pay_statement.generated|submitted|approved|paid`
+and `export.payroll`. Posting and disbursement also record shared-ledger events.

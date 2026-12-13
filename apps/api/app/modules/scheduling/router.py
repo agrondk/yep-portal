@@ -292,7 +292,7 @@ def instructors(key: UUID, context: Reader, db: Db) -> list[CohortInstructor]:
 )
 def assign_instructor(
     key: UUID, body: s.InstructorInput, request: Request, context: Manager, db: Db
-) -> CohortInstructor:
+) -> s.InstructorView:
     from app.modules.scheduling.timetable import check_assignment, lock
 
     lock(db)
@@ -357,8 +357,13 @@ def assign_instructor(
     )
     db.add(link)
     log(db, context, request, row, "cohort.instructor_assigned", instructor=body.user_id)
+    from app.modules.staff.router import advisories
+
+    warnings = advisories(
+        db, org, body.user_id, offering.program_id, key, body.valid_from, body.valid_to
+    )
     db.commit()
-    return link
+    return s.InstructorView.model_validate(link).model_copy(update={"warnings": warnings})
 
 
 @router.delete("/{key}/instructors/{link_id}", dependencies=write, status_code=204)

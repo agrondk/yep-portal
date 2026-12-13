@@ -26,6 +26,7 @@ from app.modules.finance.router import (
     document,
     log,
     missing,
+    organizations,
     parties_query,
     post_document,
     problem,
@@ -34,6 +35,7 @@ from app.modules.finance.router import (
     write,
 )
 from app.modules.finance.transactions import (
+    AccountTransfer,
     FamilyCharge,
     FundingReceipt,
     LedgerRequest,
@@ -85,6 +87,89 @@ class Reason(s.Data):
 
 class Refund(Reason):
     amount: s.PositiveMoney
+
+
+class Transfer(s.Data):
+    from_account_id: UUID
+    to_account_id: UUID
+    amount: s.PositiveMoney
+    day: date
+    reference: s.Name
+
+
+@router.post("/transfers", dependencies=write)
+def transfer(body: Transfer, key: Key, ctx: Staff, db: Db, request: Request) -> dict[str, Any]:
+    accounts = list(
+        db.scalars(
+            select(CashAccount)
+            .where(
+                CashAccount.id.in_([body.from_account_id, body.to_account_id]),
+                CashAccount.organization_id.in_(organizations(ctx)),
+                CashAccount.active,
+            )
+            .order_by(CashAccount.id)
+            .with_for_update()
+        )
+    )
+    if len(accounts) != 2:
+        raise problem("Choose two different accessible accounts.")
+    a, b = accounts
+    if a.organization_id != b.organization_id or a.currency != b.currency:
+        raise problem("Account transfer requires the same organization and currency.")
+    rec = request_record(db, ctx, request, key, body)
+    if rec.result:
+        return rec.result
+    row = AccountTransfer(**body.model_dump())
+    db.add(row)
+    db.flush()
+    log(db, ctx, request, "account.transferred", row.id, a.organization_id)
+    return finish(db, rec, {"id": str(row.id), "currency": a.currency, "amount": str(body.amount)})
+
+
+@router.get("/account-balances")
+def balances(db: Db, ctx: Staff) -> list[dict[str, Any]]:
+    result = []
+    for a in db.scalars(
+        select(CashAccount).where(CashAccount.organization_id.in_(organizations(ctx)))
+    ):
+
+        def movements(direction: str, account_id: UUID = a.id) -> Decimal:
+            return (
+                db.scalar(
+                    select(func.sum(Payment.amount)).where(
+                        Payment.cash_account_id == account_id, Payment.direction == direction
+                    )
+                )
+                or ZERO
+            )
+
+        inbound = (
+            db.scalar(
+                select(func.sum(AccountTransfer.amount)).where(
+                    AccountTransfer.to_account_id == a.id
+                )
+            )
+            or ZERO
+        )
+        outbound = (
+            db.scalar(
+                select(func.sum(AccountTransfer.amount)).where(
+                    AccountTransfer.from_account_id == a.id
+                )
+            )
+            or ZERO
+        )
+        result.append(
+            {
+                "id": a.id,
+                "name": a.name,
+                "currency": a.currency,
+                "balance": str(
+                    a.opening_balance + movements("in") - movements("out") + inbound - outbound
+                ),
+            }
+        )
+    return result
 
 
 def require_finance(ctx: Staff, org: UUID) -> None:

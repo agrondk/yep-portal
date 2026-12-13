@@ -26,6 +26,8 @@ from app.modules.partners import document, quotes, rosters, school
 from app.modules.partners import router as partner_crm
 from app.modules.scheduling.router import router as scheduling_router
 from app.modules.scheduling.timetable_router import router as timetable_router
+from app.modules.staff.payroll import router as payroll_router
+from app.modules.staff.router import router as staff_router
 from app.schemas import HealthResponse
 
 settings = get_settings()
@@ -41,6 +43,8 @@ app.add_middleware(RequestIdMiddleware)
 app.add_middleware(IdempotencyMiddleware)
 register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
+app.include_router(staff_router, prefix=settings.api_v1_prefix)
+app.include_router(payroll_router, prefix=settings.api_v1_prefix)
 app.include_router(finance_router, prefix=settings.api_v1_prefix)
 for ledger_module in (billing, portal, settlement):
     app.include_router(ledger_module.router, prefix=settings.api_v1_prefix)

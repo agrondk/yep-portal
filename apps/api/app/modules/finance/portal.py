@@ -104,6 +104,7 @@ def printable(db: Session, d: FinancialDocument, lang: Lang) -> Response:
     title = {
         "customer_invoice": "Faturë" if sq else "Invoice",
         "refund": "Rimbursim" if sq else "Refund",
+        "pay_statement": "Pasqyra e pagesës" if sq else "Staff pay statement",
         "credit_note": "Notë krediti" if sq else "Credit note",
     }[d.type]
     rows = []
@@ -135,7 +136,18 @@ def printable(db: Session, d: FinancialDocument, lang: Lang) -> Response:
                 str(d.party_snapshot["name"]),
                 f"{'Lëshuar' if sq else 'Issued'}: {d.issue_date}   |   "
                 f"{'Afati' if sq else 'Due'}: {d.due_date}",
-                d.status,
+                (
+                    {
+                        "draft": "Projekt",
+                        "issued": "Lëshuar",
+                        "partially_paid": "Paguar pjesërisht",
+                        "paid": "Paguar",
+                        "overdue": "Me vonesë",
+                        "void": "Anuluar",
+                    }.get(d.status, d.status)
+                    if sq
+                    else d.status.replace("_", " ").capitalize()
+                ),
             ],
             rows,
             f"Total: {d.total} {d.currency}",
@@ -151,8 +163,18 @@ def receipt(db: Session, p: Payment, lang: Lang) -> Response:
             "Dëftesë pagese" if sq else "Payment receipt",
             [str(p.id), name, p.paid_at.date().isoformat()],
             [
-                ("Mënyra" if sq else "Method", p.method),
-                ("Lëvizja" if sq else "Direction", p.direction),
+                (
+                    "Mënyra" if sq else "Method",
+                    ("Para në dorë" if sq else "Cash")
+                    if p.method == "cash"
+                    else ("Transfer bankar" if sq else "Bank transfer"),
+                ),
+                (
+                    "Lëvizja" if sq else "Direction",
+                    ("Hyrje" if sq else "Incoming")
+                    if p.direction == "in"
+                    else ("Dalje" if sq else "Outgoing"),
+                ),
                 (
                     "Gjendja" if sq else "Status",
                     ("Anuluar" if sq else "Reversed")

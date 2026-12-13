@@ -1,8 +1,8 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M06 Billing — A (ledger foundation) applied locally on PostgreSQL at revision `20261213_0019`.
-- Next: M06-B payments, allocations, credits, reversals, refunds and idempotency; C–E (family and school billing, PDFs and finance screens) remain open.
+- Module: M07 staff administration, timesheets and pay statements. M06 A–E is its ledger dependency.
+- Next module not started.
 - Last updated: 2026-12-13
 
 ## Module status
@@ -14,8 +14,9 @@
 | M03 Scheduling | done | A, B, C | PostgreSQL scheduling tests and staff-to-family browser journey | Cohorts, rosters, recurring sessions, holidays, conflicts, exceptions, scoped calendars and change notifications. |
 | M04 Learning | implemented locally | A–D | PostgreSQL, rendered PDFs and instructor-to-guardian browser journey | Includes certificates, monthly reports and role-specific screens. Live project uploads depend on private S3/MinIO. |
 | M05 Schools and partners | applied locally | A–D | 49 API tests, 5 Chrome tests, production web build | Partner CRM, bilingual proposals, agreements, cohort activation, roster import and school confirmation. See [operator guide](docs/m05-partners.md). |
-| M06 Billing and payments | in progress | A | 52 API tests, Ruff, strict mypy and production web build | [Ledger API guide](docs/m06-ledger.md). Both local PostgreSQL instances migrated without drift. No invoices seeded or issued in the development database. |
-| M07–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
+| M06 Billing and payments | applied locally | A–E | 56 API tests, 6 Chrome tests, strict mypy, production web build and visually checked SQ/EN PDFs | [Finance guide](docs/m06-ledger.md). Development and test databases show no migration drift. Synthetic billing tests run only on postgres-test. |
+| M07 Staff | implemented | A–C | PostgreSQL staff, substitution, statement approval, payout and isolation tests | [Staff and payroll guide](docs/m07-staff.md). Revision `20261213_0022`. |
+| M08–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
 - Models: `apps/api/app/modules/core/models.py`

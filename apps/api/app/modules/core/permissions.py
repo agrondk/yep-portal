@@ -42,5 +42,9 @@ def role_allows(role: Role, permission: str) -> bool:
     allowed |= LEARNING_PERMISSIONS.get(role, frozenset())
     allowed |= PARTNER_PERMISSIONS.get(role, frozenset())
     allowed |= FINANCE_PERMISSIONS.get(role, frozenset())
+    if role in (Role.OWNER_ADMIN, Role.OPERATIONS_COORDINATOR):
+        allowed |= {"staff.manage"}
+    if role in (Role.OWNER_ADMIN, Role.FINANCE_OFFICER):
+        allowed |= {"staff.rates"}
     module = permission.split(".", 1)[0]
     return permission in allowed or f"{module}.*" in allowed
