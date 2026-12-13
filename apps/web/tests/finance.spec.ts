@@ -53,7 +53,7 @@ test("finance issues an invoice and records its payment", async ({browser,baseUR
     await page.goto("/en/staff");
     await page.getByText("Register staff member",{exact:true}).click();
     await page.getByLabel("Existing user ID").fill(cfg.teacherId);
-    await expect(page.getByLabel("Organization",{exact:true})).toHaveValue(/.+/);
+    await expect(page.locator('select[name="organization_id"] option').first()).toHaveText("Test organization");
     await page.getByRole("button",{name:"Create profile"}).click();
     await page.getByText("Pay rates",{exact:true}).click();
     await page.getByLabel("Basis").selectOption("monthly_fixed");
