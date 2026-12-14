@@ -10,6 +10,53 @@ from app.modules.core.models import JobRun, OutboxMessage
 from app.worker import celery_app
 
 
+@celery_app.task(name="app.tasks.operations_daily")  # type: ignore[misc]
+def operations_daily() -> int:
+    from app.modules.expenses.models import Bill, Template
+    from app.modules.expenses.router import cycle
+    from app.modules.finance.models import FinancialDocument
+    from app.modules.inventory.models import Item
+    from app.modules.inventory.router import stock
+
+    with SessionLocal.begin() as db:
+        now = datetime.now(UTC)
+        total = 0
+        for t in db.scalars(
+            select(Template)
+            .where(Template.active, Template.next_run_date <= now.date())
+            .order_by(Template.id)
+            .with_for_update()
+        ):
+            total += len(cycle(db, t, now.date()))
+        low = sum(
+            1 for i in db.scalars(select(Item)) if stock(db, i, i.default_location_id) < i.min_stock
+        )
+        due = len(
+            list(
+                db.scalars(
+                    select(Bill.id)
+                    .join(FinancialDocument, FinancialDocument.id == Bill.document_id)
+                    .where(
+                        Bill.status == "approved",
+                        FinancialDocument.type == "supplier_bill",
+                        FinancialDocument.status != "paid",
+                        FinancialDocument.due_date <= now.date(),
+                    )
+                )
+            )
+        )
+        db.add(
+            JobRun(
+                job_name="operations_daily",
+                started_at=now,
+                finished_at=datetime.now(UTC),
+                outcome="succeeded",
+                detail={"generated_bills": total, "low_stock": low, "bills_due": due},
+            )
+        )
+        return total
+
+
 @celery_app.task(name="app.tasks.refresh_ledger")  # type: ignore[misc]
 def refresh_ledger() -> int:
     from app.modules.finance.models import FinancialDocument
