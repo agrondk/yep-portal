@@ -75,6 +75,9 @@ def create_public_inquiry(
             entity_id=row.id,
         ),
     )
+    from app.modules.comms.service import visitor
+
+    visitor(db, row.email, "inquiry.received", row.id, request.headers.get("accept-language", "sq"))
     db.commit()
     db.refresh(row)
     return InquiryResponse.model_validate(row, from_attributes=True)
@@ -112,6 +115,11 @@ def create_public_trial_request(
             entity_id=inquiry.id,
             subject_refs={"trial_booking_id": str(trial.id)},
         ),
+    )
+    from app.modules.comms.service import visitor
+
+    visitor(
+        db, inquiry.email, "trial.requested", trial.id, request.headers.get("accept-language", "sq")
     )
     db.commit()
     db.refresh(trial)

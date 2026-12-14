@@ -82,7 +82,14 @@ def upload_file(
         raise AppError("SCOPE_REFS_INVALID", "Expected a scope object.", 400)
     if owner_entity_type == "learning_project":
         raise AppError("FILE_OWNER_INVALID", "Upload through the project endpoint.", 400)
-    if owner_entity_type == "expense_bill":
+    if owner_entity_type == "conversation":
+        from app.modules.comms.router import access
+
+        chat = access(db, owner_entity_id, permission.auth.user.id)
+        if chat.status != "open":
+            raise AppError("CHAT_CLOSED", "Conversation closed.", 409)
+        scope_refs = {"conversation": str(chat.id)}
+    elif owner_entity_type == "expense_bill":
         from app.modules.expenses.router import get, own
 
         bill = get(db, owner_entity_id)
@@ -129,7 +136,11 @@ def file_url(
     row = db.get(FileObject, file_id)
     if row is None or row.deleted_at is not None or row.owner_entity_type == "learning_project":
         raise AppError("FILE_NOT_FOUND", "File not found.", 404)
-    if row.owner_entity_type == "expense_bill":
+    if row.owner_entity_type == "conversation":
+        from app.modules.comms.router import access
+
+        access(db, row.owner_entity_id, permission.auth.user.id)
+    elif row.owner_entity_type == "expense_bill":
         from app.modules.expenses.router import authorized, get, own
 
         bill = get(db, row.owner_entity_id)

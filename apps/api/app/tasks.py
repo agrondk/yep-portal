@@ -1,6 +1,4 @@
-import smtplib
 from datetime import UTC, datetime
-from email.message import EmailMessage
 
 from sqlalchemy import select
 
@@ -8,6 +6,14 @@ from app.core.config import get_settings
 from app.core.database import SessionLocal
 from app.modules.core.models import JobRun, OutboxMessage
 from app.worker import celery_app
+
+
+@celery_app.task(name="app.tasks.dispatch_announcements")  # type: ignore[misc]
+def dispatch_announcements() -> int:
+    from app.modules.comms.router import scheduled
+
+    with SessionLocal.begin() as db:
+        return scheduled(db)
 
 
 @celery_app.task(name="app.tasks.operations_daily")  # type: ignore[misc]
@@ -127,33 +133,19 @@ def deliver_outbox() -> int:
             )
         )
         settings = get_settings()
+        from app.modules.comms.service import SMTPAdapter, deliver
+
+        adapter = (
+            SMTPAdapter(settings)
+            if settings.app_env != "development"
+            and settings.smtp_username
+            and settings.smtp_password.get_secret_value()
+            else None
+        )
         for row in messages:
-            row.attempts += 1
-            try:
-                if settings.app_env == "development":
-                    row.status = "dev_captured"
-                elif row.channel == "email" and row.recipient_email:
-                    message = EmailMessage()
-                    message["From"] = settings.smtp_from
-                    message["To"] = row.recipient_email
-                    if row.template_key.startswith("schedule.") and "message" in row.payload:
-                        message["Subject"] = row.payload["subject"]
-                        message.set_content(row.payload["message"])
-                    else:
-                        message["Subject"] = row.template_key
-                        message.set_content(str(row.payload))
-                    with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as smtp:
-                        smtp.send_message(message)
-                    row.status = "sent"
-                else:
-                    row.status = "failed"
-                    row.last_error = "Unsupported channel or missing recipient"
-                row.sent_at = datetime.now(UTC)
+            deliver(db, row, adapter)
+            if row.status == "sent":
                 delivered += 1
-            except Exception as exc:
-                row.last_error = str(exc)[:1000]
-                row.status = "failed" if row.attempts >= 3 else "queued"
-                raise
         run.finished_at = datetime.now(UTC)
         run.outcome = "succeeded"
         run.detail = {"delivered": delivered}

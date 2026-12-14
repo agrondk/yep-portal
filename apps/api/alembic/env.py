@@ -7,6 +7,7 @@ from app.core.config import get_settings
 from app.core.database import Base
 from app.modules.admissions import models as admissions_models  # noqa: F401
 from app.modules.catalog import models as catalog_models  # noqa: F401
+from app.modules.comms import models as comms_models  # noqa: F401
 from app.modules.core import models  # noqa: F401
 from app.modules.expenses import models as expense_models  # noqa: F401
 from app.modules.finance import models as finance_models  # noqa: F401

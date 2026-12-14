@@ -6,7 +6,6 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.core.outbox import enqueue
 from app.modules.admissions.models import Child, Enrollment, Guardian
 from app.modules.core.models import Role, RoleAssignment, ScopeType, User, UserStatus
 from app.modules.scheduling.models import ClassSession, Cohort, CohortEnrollment
@@ -70,14 +69,14 @@ def changed(
         before = old.astimezone(zone).strftime("%Y-%m-%d %H:%M %Z")
         after = row.start_at.astimezone(zone).strftime("%Y-%m-%d %H:%M %Z")
         message = f"{c.code}: {label}. {before}" + (f" → {after}" if before != after else "")
-        enqueue(
+        from app.modules.comms.service import notify
+
+        notify(
             db,
-            template_key="schedule." + action,
-            locale=user.locale,
-            recipient_email=user.email,
-            recipient_user_id=user.id,
-            dedupe_key=f"schedule:{event_id}:{user.id}",
-            payload={
+            "schedule." + action,
+            user,
+            event_id,
+            {
                 "subject": subject,
                 "message": message,
                 "session_id": str(row.id),

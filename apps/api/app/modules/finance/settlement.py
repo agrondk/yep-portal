@@ -263,6 +263,7 @@ def refresh(db: Session, d: FinancialDocument) -> None:
         if terms
         else d.due_date < date.today()
     )
+    previous = d.status
     d.status = (
         "paid"
         if due == 0
@@ -273,6 +274,10 @@ def refresh(db: Session, d: FinancialDocument) -> None:
         else "issued"
     )
     db.flush()
+    if d.status == "overdue" and previous != "overdue":
+        from app.modules.comms.service import invoice
+
+        invoice(db, d, "invoice.overdue")
     if d.source_type == "enrollment" and d.source_id:
         from app.modules.admissions.models import Enrollment
         from app.modules.admissions.workflow import refresh_requirements
