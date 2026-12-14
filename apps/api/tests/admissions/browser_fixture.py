@@ -41,6 +41,14 @@ def main() -> None:
             offering.end_date = date.today() + timedelta(days=30)
             key = str(offering.id)
             extra: dict[str, str] = {}
+            if "--comms" in sys.argv:
+                from tests.admissions.test_families import household
+
+                app.dependency_overrides[get_db] = lambda: setup
+                try:
+                    household(guardian)
+                finally:
+                    app.dependency_overrides.pop(get_db)
             if "--staff" in sys.argv:
                 teacher, _ = account(setup, Role.INSTRUCTOR)
                 extra["teacherId"] = str(teacher.id)

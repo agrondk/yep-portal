@@ -14,6 +14,7 @@ from app.modules.catalog.engagement_router import public_router as engagement_pu
 from app.modules.catalog.engagement_router import router as engagement_router
 from app.modules.catalog.router import public_router as catalog_public_router
 from app.modules.catalog.router import router as catalog_router
+from app.modules.comms.router import router as comms_router
 from app.modules.core.access_router import router as access_router
 from app.modules.core.auth_router import router as auth_router
 from app.modules.core.operations_router import router as operations_router
@@ -45,6 +46,7 @@ app.add_middleware(RequestIdMiddleware)
 app.add_middleware(IdempotencyMiddleware)
 register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
+app.include_router(comms_router, prefix=settings.api_v1_prefix)
 app.include_router(staff_router, prefix=settings.api_v1_prefix)
 app.include_router(inventory_router, prefix=settings.api_v1_prefix)
 app.include_router(expenses_router, prefix=settings.api_v1_prefix)

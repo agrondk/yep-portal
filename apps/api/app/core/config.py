@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     file_max_bytes: int = 10_485_760
     file_url_ttl_seconds: int = 300
     smtp_host: str = "localhost"
+    smtp_username: str = ""
+    smtp_password: SecretStr = SecretStr("")
     smtp_port: int = 1025
     smtp_from: str = "yep_info@youngengineers.org"
     session_cookie_secure: bool = False

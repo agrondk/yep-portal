@@ -694,6 +694,7 @@ def submit(key: UUID, context: Family, db: Db) -> s.ApplicationView:
     row.eligibility_result = w.eligibility(child, offering)
     row.status = "submitted"
     w.activity(db, row, context.auth.user.id, "application.submitted")
+    w.notify(db, row, "application.submitted", row.id)
     db.commit()
     return view(db, row, False, context.auth.user.locale)
 

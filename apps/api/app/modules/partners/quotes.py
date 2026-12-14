@@ -301,6 +301,9 @@ def send(key: UUID, context: Staff, db: Db, request: Request) -> dict[str, Any]:
         p.relationship_status = "proposal_sent"
         event(db, context, request, "partner.status_changed", p.id, p.id)
     event(db, context, request, "proposal.sent", key, row.partner_id)
+    from app.modules.comms.service import partners as notify_school
+
+    notify_school(db, row.partner_id, "proposal.sent", key)
     db.commit()
     return view(db, row)
 

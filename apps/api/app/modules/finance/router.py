@@ -349,6 +349,9 @@ def post_document(
     log(db, ctx, request, "document.issued", row.id, org)
     db.flush()
     if row.type == "customer_invoice":
+        from app.modules.comms.service import invoice
+
+        invoice(db, row, "invoice.issued")
         from app.modules.finance.settlement import refresh
 
         refresh(db, row)

@@ -7,7 +7,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core import audit, outbox
+from app.core import audit
 from app.core.errors import AppError
 from app.modules.admissions.models import (
     Application,
@@ -96,14 +96,9 @@ def activity(
 def notify(db: Session, app: Application, key: str, identity: UUID) -> None:
     child = db.get_one(Child, app.child_id)
     user = db.get_one(User, db.get_one(Household, child.household_id).primary_contact_user_id)
-    outbox.enqueue(
-        db,
-        template_key=key,
-        locale=user.locale,
-        recipient_email=user.email,
-        payload={"application_id": str(app.id)},
-        dedupe_key=f"{key}:{identity}",
-    )
+    from app.modules.comms.service import notify as send
+
+    send(db, key, user, identity, {"application_id": str(app.id)})
 
 
 def available(db: Session, offering: Offering, exclude: UUID | None = None) -> int:
@@ -217,6 +212,16 @@ def close_offer(db: Session, row: Offer, actor: UUID | None, status: str) -> Non
 
 
 def expire_due(db: Session) -> int:
+    from datetime import timedelta
+
+    for offer in db.scalars(
+        select(Offer).where(
+            Offer.status == "open",
+            Offer.expires_at > now(),
+            Offer.expires_at <= now() + timedelta(days=1),
+        )
+    ):
+        notify(db, db.get_one(Application, offer.application_id), "offer.expiring", offer.id)
     count = 0
     ids = list(
         db.scalars(
@@ -265,7 +270,7 @@ def current_documents(db: Session) -> list[ConsentDocument]:
 def payment_satisfied(db: Session, enrollment: Enrollment) -> bool:
     from app.modules.finance.billing_hooks import is_payment_requirement_satisfied
 
-    return is_payment_requirement_satisfied(db,enrollment.id)
+    return is_payment_requirement_satisfied(db, enrollment.id)
 
 
 def recompute_current(db: Session, actor: UUID | None) -> None:
@@ -312,6 +317,8 @@ def refresh_requirements(db: Session, row: Enrollment, actor: UUID | None) -> No
         row.confirmed_at = now() if not pending else None
         app = db.get_one(Application, db.get_one(Offer, row.offer_id).application_id)
         activity(db, app, actor, "enrollment." + state, entity=row.id)
+        if state == "confirmed":
+            notify(db, app, "enrollment.confirmed", row.id)
 
 
 def accept(

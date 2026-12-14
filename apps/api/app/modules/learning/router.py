@@ -322,6 +322,11 @@ def deliver(
     from app.modules.staff.payroll import on_delivery
 
     on_delivery(db, record, row)
+    from app.modules.comms.service import partners as notify_school
+
+    partner_id = db.get_one(Cohort, row.cohort_id).partner_id
+    if partner_id:
+        notify_school(db, partner_id, "session.confirmation_requested", row.id)
     db.commit()
     return record
 

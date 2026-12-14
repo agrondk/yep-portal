@@ -306,6 +306,10 @@ def transition_feedback(
     if target == "published":
         row.published_at = datetime.now(UTC)
         row.published_by = context.auth.user.id
+        from app.modules.admissions.models import Child
+        from app.modules.comms.service import family
+
+        family(db, db.get_one(Child, row.child_id).household_id, "feedback.published", row.id)
     row.status = target
     return finish(db, context, request, row, "feedback." + target)
 

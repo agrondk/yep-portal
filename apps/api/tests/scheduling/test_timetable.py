@@ -178,7 +178,11 @@ def test_calendars_and_exactly_once_move_notifications(db: Session) -> None:
     assert post(owner, f"/sessions/{sid}/move", change)["id"] == new["id"]
     assert [x["id"] for x in parent.get(path + "family").json()] == [new["id"]]
     messages = list(
-        db.scalars(select(OutboxMessage).where(OutboxMessage.template_key == "schedule.moved"))
+        db.scalars(
+            select(OutboxMessage).where(
+                OutboxMessage.template_key == "schedule.moved", OutboxMessage.channel == "email"
+            )
+        )
     )
     assert len(messages) == 2 and {m.recipient_user_id for m in messages} == {person.id, school.id}
     far = post(owner, f"/cohorts/{key}/sessions", times(day + timedelta(days=14)))
