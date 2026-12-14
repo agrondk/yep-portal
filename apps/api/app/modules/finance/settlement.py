@@ -459,6 +459,12 @@ def reverse(
         p.direction != "in"
         or p.reversed_by_payment_id
         or db.scalar(select(Payment.id).where(Payment.original_payment_id == pid).limit(1))
+        or db.scalar(
+            select(PaymentAllocation.id)
+            .join(FinancialDocument, FinancialDocument.id == PaymentAllocation.document_id)
+            .where(PaymentAllocation.payment_id == pid, FinancialDocument.type == "supplier_credit")
+            .limit(1)
+        )
     ):
         raise problem("Cannot reverse this payment.")
     out = outgoing(db, ctx, p, p.amount, body.reason)

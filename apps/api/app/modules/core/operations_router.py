@@ -82,7 +82,15 @@ def upload_file(
         raise AppError("SCOPE_REFS_INVALID", "Expected a scope object.", 400)
     if owner_entity_type == "learning_project":
         raise AppError("FILE_OWNER_INVALID", "Upload through the project endpoint.", 400)
-    if owner_entity_type in {"household", "child"}:
+    if owner_entity_type == "expense_bill":
+        from app.modules.expenses.router import get, own
+
+        bill = get(db, owner_entity_id)
+        own(db, permission.auth, bill)
+        if bill.status not in ("draft", "rejected"):
+            raise AppError("FILE_OWNER_INVALID", "Only draft bills accept attachments.", 409)
+        scope_refs = {"organization": str(bill.organization_id)}
+    elif owner_entity_type in {"household", "child"}:
         scope_refs = family_file_scope(db, permission, owner_entity_type, owner_entity_id)
     elif "household" in scope_refs:
         raise AppError("FILE_OWNER_INVALID", "Use a family record for household files.", 400)
@@ -121,7 +129,13 @@ def file_url(
     row = db.get(FileObject, file_id)
     if row is None or row.deleted_at is not None or row.owner_entity_type == "learning_project":
         raise AppError("FILE_NOT_FOUND", "File not found.", 404)
-    if row.owner_entity_type in {"household", "child"}:
+    if row.owner_entity_type == "expense_bill":
+        from app.modules.expenses.router import authorized, get, own
+
+        bill = get(db, row.owner_entity_id)
+        if bill.status != "submitted" or not authorized(permission, bill):
+            own(db, permission.auth, bill)
+    elif row.owner_entity_type in {"household", "child"}:
         family_file_scope(db, permission, row.owner_entity_type, row.owner_entity_id)
     elif not _can_access_file(permission, row):
         audit.record_failure(

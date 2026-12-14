@@ -1,9 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M07 staff administration, timesheets and pay statements. M06 A–E is its ledger dependency.
+- Modules: M08 movement-based inventory and M09 supplier expenses and budgets.
 - Next module not started.
-- Last updated: 2026-12-13
+- Last updated: 2026-12-14
 
 ## Module status
 | Module | Status | Sub-steps done | Tests passing | Notes |
@@ -16,7 +16,9 @@
 | M05 Schools and partners | applied locally | A–D | 49 API tests, 5 Chrome tests, production web build | Partner CRM, bilingual proposals, agreements, cohort activation, roster import and school confirmation. See [operator guide](docs/m05-partners.md). |
 | M06 Billing and payments | applied locally | A–E | 56 API tests, 6 Chrome tests, strict mypy, production web build and visually checked SQ/EN PDFs | [Finance guide](docs/m06-ledger.md). Development and test databases show no migration drift. Synthetic billing tests run only on postgres-test. |
 | M07 Staff | implemented | A–C | PostgreSQL staff, substitution, statement approval, payout and isolation tests | [Staff and payroll guide](docs/m07-staff.md). Revision `20261213_0022`. |
-| M08–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
+| M08 Inventory | implemented | A–C | Stock reconciliation, kit shortages, reversal and register export | [Guide](docs/m08-m09.md) |
+| M09 Expenses | implemented | A–C | Approval, recurring retries, partial payments, capital separation, budgets and claims isolation | [Guide](docs/m08-m09.md); migration `20261214_0023` |
+| M10–M21 | todo | | | See `YEP_Portal_Prompts/00_README_HOW_TO_USE.md` |
 
 ## Key files
 - Models: `apps/api/app/modules/core/models.py`

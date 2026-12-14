@@ -104,6 +104,8 @@ def printable(db: Session, d: FinancialDocument, lang: Lang) -> Response:
     title = {
         "customer_invoice": "Faturë" if sq else "Invoice",
         "refund": "Rimbursim" if sq else "Refund",
+        "supplier_bill": "Faturë furnitori" if sq else "Supplier bill",
+        "supplier_credit": "Kreditim furnitori" if sq else "Supplier credit",
         "pay_statement": "Pasqyra e pagesës" if sq else "Staff pay statement",
         "credit_note": "Notë krediti" if sq else "Credit note",
     }[d.type]
