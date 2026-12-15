@@ -1,0 +1,417 @@
+[
+  [
+    "Public catalog & trial bookings",
+    "/en/catalog",
+    "Owner, operations, finance, visitor",
+    "Create a test location, room and two offerings: one to publish and one to leave in draft.",
+    [
+      [
+        "Locations, rooms & programs",
+        "In Admin, create a location and room, then a bilingual program. Edit its category, objectives and age range.",
+        "Reopen each record; the room belongs to the right location and both program descriptions persist."
+      ],
+      [
+        "Offering rules",
+        "Create an offering with dates, capacity, language and fee. Try a reversed age range and a positive fee on a free offering.",
+        "Invalid combinations are rejected; a valid offering saves as a draft."
+      ],
+      [
+        "Confirmation & publication",
+        "Try confirming price as operations, then as finance. Complete the required confirmations and publish only one offering.",
+        "Operations cannot confirm the price. A signed-out visitor sees only the published, confirmed offering."
+      ],
+      [
+        "Search & detail",
+        "Filter the catalog by a matching and then a nonmatching value. Open the result and switch between English and Albanian.",
+        "Results follow the filters. Detail shows the expected location, dates, eligibility, capacity and fee in both locales."
+      ],
+      [
+        "FAQ & contact",
+        "Publish a bilingual test FAQ. Visit /en/faq and /sq/faq, then submit an inquiry through /en/contact.",
+        "The FAQ is visible in both languages. One new inquiry appears in Admin > Inquiries."
+      ],
+      [
+        "Inquiry pipeline",
+        "Assign the inquiry, move it to contacted, and try closing it without a reason; then give a reason. Use another inquiry for conversion.",
+        "The assignee and valid transitions persist. Closing requires a reason; a closed record cannot simply be reopened."
+      ],
+      [
+        "Trial & withdrawal",
+        "Request a trial for the published offering. Schedule it, record attendance and convert the related inquiry. Unpublish the offering.",
+        "Trial and inquiry histories show their separate outcomes. The withdrawn offering disappears from the public catalog."
+      ]
+    ]
+  ],
+  [
+    "Families, admissions & enrollment",
+    "/en/family",
+    "Two guardians in different households, registrar",
+    "Use Admin > Admissions in the staff window. Prepare a free offering with limited capacity and a paid offering.",
+    [
+      [
+        "Family & invitations",
+        "Guardian A creates a household, adds two children and edits one. Invite a second guardian using a controlled address; test wrong and correct accounts.",
+        "Only the invited account can link before expiry. Unrelated guardian B cannot read the children or their files."
+      ],
+      [
+        "Application & eligibility",
+        "Save a draft for one child; reopen and submit it. Try an ineligible child. As staff, request information; as guardian, answer it.",
+        "The draft persists, eligibility is explained, and the timeline records submission, question and response. An override needs authorization."
+      ],
+      [
+        "Registrar tools",
+        "In Admissions, filter applications, save a view, add an internal note and try an assisted application. Export the filtered results if permitted.",
+        "The view reopens with its filters; the assisted record is attributed correctly. Internal notes and other households do not leak into the family view."
+      ],
+      [
+        "Offer & capacity",
+        "Offer the last seat, accept as guardian and repeat acceptance. Try a second applicant. Separately decline or withdraw an open offer.",
+        "There is one enrollment, never two for one acceptance. Seat availability reflects the outstanding reservation and its release."
+      ],
+      [
+        "Waitlist & expiry",
+        "Add two waiting applicants; set priority. Let a short-lived offer expire with the expiry worker enabled. Refresh the queue.",
+        "The old offer cannot be accepted. The eligible applicant with highest priority advances without overfilling the offering."
+      ],
+      [
+        "Consents & checklist",
+        "Publish a required consent version. Accept for one child, withdraw it, then accept again. Check the enrollment requirements after each change.",
+        "Consent is child- and version-specific. Missing items are visible; confirmation requires all applicable checks, including payment if due."
+      ],
+      [
+        "Lifecycle & renewal",
+        "Use separate test enrollments to transfer, cancel and complete. Invite a family to renew for another period and accept the invitation.",
+        "Historical records remain distinguishable from the new enrollment or renewal. A different household cannot act on the invitation."
+      ]
+    ]
+  ],
+  [
+    "Classes, rosters & scheduling",
+    "/en/schedule",
+    "Operations, instructors A/B, guardian, school coordinator",
+    "Use confirmed learners, two cohorts, one instructor and one room. Choose a future week within the change-notice window.",
+    [
+      [
+        "Cohort setup",
+        "Create a cohort with capacity, location and room. Assign lead and assistant instructors; remove one assignment.",
+        "The cohort retains the correct staffing. A removed instructor loses cohort access; an unrelated instructor cannot read the roster."
+      ],
+      [
+        "Roster dates",
+        "Assign a confirmed learner. Transfer them to another cohort on a chosen date, then record a leaving date.",
+        "The active roster changes on the effective dates; the old assignment remains in history. Capacity limits still apply."
+      ],
+      [
+        "Recurring timetable",
+        "Set a weekly rule with start/end times, date range and timezone. Add a holiday inside the range. Generate sessions twice.",
+        "Only one session per eligible occurrence exists. The holiday is skipped and local class time remains correct across a clock change."
+      ],
+      [
+        "Collisions & override",
+        "Try scheduling two cohorts in the same room or with the same teacher at the same time. Where allowed, override with a reason.",
+        "The collision is flagged or blocked. An authorized override is traceable to its reason and actor."
+      ],
+      [
+        "Exceptions",
+        "Move one occurrence, cancel another and create a replacement. Compare the rest of the series before and after.",
+        "Only selected occurrences change. Moved/cancelled sessions retain history and the replacement appears at the correct time."
+      ],
+      [
+        "Calendars & notifications",
+        "Compare location timetable, instructor week, family and school views. Move a near-term session; retry that same change.",
+        "Each account sees its own scope. Affected recipients get one notice per enabled channel, not one more on retry."
+      ]
+    ]
+  ],
+  [
+    "Attendance, learning & certificates",
+    "/en/learning",
+    "Assigned instructor, operations, two guardians",
+    "Use a rostered learner and several past sessions. Keep draft feedback and private notes distinct from family-facing feedback.",
+    [
+      [
+        "Lesson plan & actual delivery",
+        "Create objectives and a lesson plan. Record topic, activities and observations for a scheduled class; repeat the same submission.",
+        "One final delivery exists, linked to the intended session. A different teacher cannot record it; a conflicting repeat is rejected."
+      ],
+      [
+        "Attendance & rate",
+        "Mark present, late, excused and absent on separate sessions. Leave one unmarked. Compare the family summary with the configured attendance rule.",
+        "The correct marks persist. Late/present, excused and unmarked sessions affect the denominator according to the configured rule; private observations are absent."
+      ],
+      [
+        "Corrections & locks",
+        "Correct a mark inside the allowed window; try a locked record. Use the authorized correction workflow with a reason.",
+        "A permitted correction updates the total and preserves an audit trail. An unauthorized or out-of-window direct edit is refused."
+      ],
+      [
+        "Progress, notes & follow-ups",
+        "Record objective progress, an internal observation and a follow-up. Reopen the learner record, update progress and resolve the follow-up.",
+        "Staff see the history and follow-up status. Another cohort's instructor and unrelated guardian cannot see the record."
+      ],
+      [
+        "Publish & withdraw feedback",
+        "Save bilingual feedback as draft, look as the guardian, then publish it. Withdraw it and reload both views.",
+        "Draft and withdrawn feedback stay private. Only published feedback for the guardian's own child appears."
+      ],
+      [
+        "Projects & files",
+        "Create a learner project and upload a harmless supported file using private test storage. Open it as the linked guardian, then as guardian B.",
+        "The authorized family can access the shared project file. The other family cannot obtain a download URL."
+      ],
+      [
+        "Completion, certificate & report",
+        "Try issuing before completion criteria are met, then meet the rules and issue. Download and verify the certificate, revoke it, and open a monthly cohort PDF.",
+        "Eligibility is enforced. Verification changes after revocation; the report covers the chosen period and cohort without unrelated learner data."
+      ]
+    ]
+  ],
+  [
+    "Schools, proposals & agreements",
+    "/en/partners",
+    "Operations, owner, coordinators for two schools",
+    "Use a test school, a second unrelated school, and controlled contacts. Use the Schedule page for actual class times.",
+    [
+      [
+        "Partner register & pipeline",
+        "Create a school, contacts and follow-up activity; change the primary contact and pipeline stage. Mark a current partner citeable.",
+        "The register shows the saved contact, activity and stage. Only eligible, current, citeable partners appear as proposal references."
+      ],
+      [
+        "Options & pricing",
+        "Create a proposal with two options. Add 13 groups at EUR 40 per group/session and compare with EUR 60. Set a promotional session cap.",
+        "For one session per group the comparison is EUR 520 vs EUR 780, saving EUR 260. Later sessions use the applicable regular rate."
+      ],
+      [
+        "Versions & PDFs",
+        "Edit proposal sections; add the test logo if storage is configured. Download SQ and EN PDFs. Mark as sent, then revise.",
+        "PDFs reflect the selected terms and language. Revision creates a new version; the sent version is preserved."
+      ],
+      [
+        "Agreement & activation",
+        "Accept one option, record terms and signature, then activate and retry. Also try a directly negotiated draft agreement.",
+        "Activation creates one internal offering and the agreed cohorts once. A draft or unsigned agreement is not treated as active."
+      ],
+      [
+        "Roster import",
+        "Preview a UTF-8 CSV or single-sheet XLSX with external_id, first_name, last_name, date_of_birth, grade. Include one existing external ID.",
+        "Preview alone adds no learners. Resolve blocked duplicates before confirming. Similar names alone must not merge children."
+      ],
+      [
+        "School workspace",
+        "As the assigned coordinator, open timetable and attendance aggregates. Confirm one delivered session and dispute another. Try the second school's ID.",
+        "Only the assigned school is visible. Dispute reasons persist; only eligible confirmed sessions feed M06 billing."
+      ]
+    ]
+  ],
+  [
+    "Billing, payments & shared ledger",
+    "/en/finance",
+    "Owner, finance officer, guardian, school coordinator",
+    "Use an isolated EUR cash account and bank account. For the EUR 40 example, use zero tax and no discount.",
+    [
+      [
+        "Accounts, parties & transfers",
+        "Create cash and bank accounts plus a household billing party. Transfer EUR 10 between funded test accounts.",
+        "One account decreases by EUR 10 and the other increases by EUR 10. The transfer is not income or an invoice payment."
+      ],
+      [
+        "Draft, tax, installments & numbering",
+        "Draft EUR 40 with two EUR 20 installments. Try installments totaling EUR 39. Issue the valid draft twice. Separately test a confirmed VAT rate.",
+        "Bad totals are rejected. Issue assigns one number; issued lines cannot be rewritten. Only explicitly enabled tax applies."
+      ],
+      [
+        "Payment & credit allocation",
+        "Against EUR 40 record EUR 15, then EUR 25. Separately overpay another invoice, leave credit, and apply it to a second invoice.",
+        "Outstanding balance goes 40 > 25 > 0 and status becomes paid. Unallocated credit decreases only by the amount applied."
+      ],
+      [
+        "Receipts, aging & privacy",
+        "Open the invoice and receipt PDFs in both languages. Leave a different issued invoice unpaid past its due date; check receivables and filters.",
+        "Amounts and references agree across PDFs and register. Overdue debt is in the correct bucket. Guardian and school see only their own documents."
+      ],
+      [
+        "Corrections, reversal & refund",
+        "On separate records reverse an incorrect payment; issue a full credit note; request a refund of available credit. Have finance approve it.",
+        "Reversal restores the balance. Credit and refund are linked records, not edits. Retry with the same idempotency key: no second cash movement."
+      ],
+      [
+        "Family charges & funding",
+        "Test paid, free and sponsored enrollments with effective fee schedules. Try an unapproved discount, then approve and apply it.",
+        "Free creates no invoice. Sponsored bills an eligible funded sponsor, not the guardian. Paid enrollment clears only when the due installments are settled."
+      ],
+      [
+        "Monthly school billing",
+        "Preview the month with one confirmed delivered session and one disputed session. Commit the supported agreement, then repeat the run.",
+        "Preview posts nothing. Only the eligible session is billed, at the agreed promo/regular rate, exactly once. Unsupported price bases are flagged."
+      ]
+    ]
+  ],
+  [
+    "Staff, hours & pay statements",
+    "/en/staff",
+    "Owner, operations, finance, instructor and substitute",
+    "Register two existing test users as staff. Use the current month and active contracts. Do not enter real bank details.",
+    [
+      [
+        "Staff register & confidentiality",
+        "Create a staff profile, edit employment dates, contact details and type; end a spare profile. Test a contract file reference if storage is configured.",
+        "The correct employment period is shown. Operations cannot read pay rates. A guardian cannot administer staff."
+      ],
+      [
+        "Qualifications & availability",
+        "Set a program qualification, weekly availability and a dated absence. Assign the instructor to a conflicting class in Schedule.",
+        "The qualification and calendar persist. An unavailable or unqualified assignment produces the corresponding advisory."
+      ],
+      [
+        "Actual teaching & substitutions",
+        "Have a substitute deliver a one-hour session assigned to the lead. Repeat the delivery or sync historical hours twice.",
+        "One submitted entry credits the actual teacher for 60 minutes, not the absent lead. No duplicate is generated."
+      ],
+      [
+        "Other work & reviews",
+        "As instructor enter 30 minutes of prep, training or event work. Submit; as operations reject, then resubmit and approve.",
+        "Statuses reflect the review. Outstanding draft/submitted hours block generation. Another instructor cannot view the entry."
+      ],
+      [
+        "Rates & pay calculation",
+        "Set EUR 20/hour effective before the work. For a separate case set two program-specific per-session rates: EUR 10 and EUR 20; approve ten sessions in each.",
+        "One hour plus 30 minutes earns EUR 30 at the hourly rate. The 20-session case totals EUR 300. Missing or conflicting applicable rates cannot silently guess a total."
+      ],
+      [
+        "Fixed pay, approval & payout",
+        "Test a monthly fixed rate without sessions. Preview and save, regenerate, submit, then try self-approval. Have another authorized user approve. Finance records the payout twice and exports CSV.",
+        "Preview posts nothing; regeneration keeps one statement. Approval posts one cost, not cash. Payout retry keeps one payment. CSV includes approved/paid statements only."
+      ]
+    ]
+  ],
+  [
+    "Inventory, equipment & kits",
+    "/en/inventory",
+    "Owner, operations, instructor, finance",
+    "Create Center and School locations, a supplier, a quantity-tracked part and a serialized kit shell. Use separate stock for independent tests.",
+    [
+      [
+        "Catalog & assets",
+        "Create a category and SKU with unit, minimum and location. Register a serialized asset; try reusing its serial/tag. Search the register and export CSV/PDF.",
+        "Duplicates are rejected. Export shows the correct tag, item, condition and location. Registering a shell alone adds no stock."
+      ],
+      [
+        "Opening, receipts & cost links",
+        "Post opening stock for a consumable. Receive ten parts at Center against the correct supplier bill. Compare Finance before and after.",
+        "On-hand increases by the received quantity. Receipt links the supplier/bill but creates no payment or second expense."
+      ],
+      [
+        "Kit builder & transfer",
+        "Define one kit as five parts. Assemble the shell at Center; transfer it to School. Search its history.",
+        "Center has five loose parts, not ten. School has one kit; the paired transfer removes the kit at Center and adds it at School."
+      ],
+      [
+        "Reserve, issue & acknowledge",
+        "Reserve that kit for a cohort, then issue against the reservation. Separately reserve and issue equipment to an instructor and acknowledge as that instructor.",
+        "A reservation holds availability without checkout. Another issue cannot consume the reserved unit. Instructor sees and acknowledges only their own assignments."
+      ],
+      [
+        "Partial & incomplete returns",
+        "Return the kit to Center with two parts missing; disassemble it. Separately issue four loose units, return one, then try returning four more.",
+        "Kit is incomplete before disassembly. Center ends with eight loose parts (5 + 3). Loose checkout has three outstanding; over-return is blocked."
+      ],
+      [
+        "Counts, consumption & reversals",
+        "Count seven when eight are expected; post with reason. Consume one, reverse it once, then try a second reversal and a nine-unit consumption.",
+        "Balance ends at seven. Original movement and reversal both remain; duplicate reversal and negative stock are blocked unless an audited item exception permits it."
+      ],
+      [
+        "Maintenance, disposal & alerts",
+        "Schedule a repair, record completion/condition on a test asset and dispose of a separate on-hand asset with a reason. Set the minimum above current stock.",
+        "Maintenance and disposal remain in history. Low-stock screen lists the item at its location; the daily job reports the low-stock count."
+      ]
+    ]
+  ],
+  [
+    "Suppliers, expenses & budgets",
+    "/en/expenses",
+    "Owner, finance, operations, two instructors",
+    "Use a EUR cash account, a utility supplier and a second approver. Amounts below assume zero tax; do not initiate a real payment.",
+    [
+      [
+        "Supplier & draft editor",
+        "Create a supplier. Draft a EUR 30 bill with two lines, categories, due date and optional program/location. Attach a harmless receipt to the draft.",
+        "Register shows draft / unpaid. Line totals sum to EUR 30, not EUR 30 per allocation. Attachment access follows the bill's permissions."
+      ],
+      [
+        "Approvals & delegation",
+        "Configure a threshold and eligible approver or delegate. Submit; try self-approval with separation enabled. Reject with reason, edit and resubmit. Cancel a separate draft.",
+        "Only the authorized approver/delegate can decide. Approval changes approval status but leaves cash unchanged. Approved bills cannot be cancelled as drafts."
+      ],
+      [
+        "Recurring bills",
+        "Create a monthly EUR 30 electricity template. Run for the same month twice. Create a second template with a blank amount.",
+        "One draft per template/period; next-run date advances by its frequency. The variable draft cannot be submitted until an amount is supplied."
+      ],
+      [
+        "Partial settlements & reminders",
+        "Approve the EUR 30 utility bill. Pay EUR 12, then EUR 18 from the same account. Retry each identical request. Check supplier balance and due reminders.",
+        "Outstanding goes 30 > 18 > 0. Two actual installments, not four; the settled bill drops out of due reminders."
+      ],
+      [
+        "Budget & date basis",
+        "Set a EUR 40 electricity budget for the period. Issue EUR 30, pay EUR 12 during that period and the rest in a later test period where available.",
+        "Incurred is EUR 30; budget remaining EUR 10. Paid shows cash by payment date, not by issue date. Category/location/program filters must not duplicate lines."
+      ],
+      [
+        "Capital, credits & refunds",
+        "Approve a separate EUR 20 equipment purchase; link an M08 receipt, then pay. Create and approve a correcting supplier credit; record a refund only when received.",
+        "Capital acquisition appears once, never as operating expense. Receipt is stock only; payment is one cash outflow. The linked credit/refund offsets the relevant totals."
+      ],
+      [
+        "Staff claims & reporting",
+        "Enable instructor claims as owner, submit a claim as Instructor A and check as B. Try monthly and annual summaries by kind, category and dimension.",
+        "B cannot see or submit A's claim. Approved lines reconcile to the selected basis; campaign-tagged spend is distinguishable from unassigned spend."
+      ]
+    ]
+  ],
+  [
+    "Communications & private messaging",
+    "/en/communications",
+    "Global owner, two guardians, school coordinator, staff, student",
+    "Use isolated households with different saved locales. Keep SMTP in capture mode; never select a live all-guardians audience for testing.",
+    [
+      [
+        "Templates & language",
+        "Choose a template, edit both languages, insert a named variable such as {{title}}, preview sample text and save. Archive a spare nonessential template.",
+        "Version increments; preview substitutes the sample. Queued copies keep their original wording. Essential email cannot be archived."
+      ],
+      [
+        "Preferences & consent",
+        "Guardian A opts in to marketing, guardian B does not. Disable A's marketing email only. Try disabling essential email.",
+        "Marketing respects both consent and channel preference. Essential email cannot be disabled. Withdrawing consent also suppresses queued marketing email before dispatch."
+      ],
+      [
+        "Audience & broadcasts",
+        "Create bilingual drafts for a cohort, school, offering, program and all guardians. Compare recipient counts to matching test enrollments. Send one draft twice.",
+        "Only eligible guardians receive it, in their saved locale. A second send does not duplicate inbox or email entries. Preview alone sends nothing."
+      ],
+      [
+        "Scheduling & delivery history",
+        "Schedule an announcement in the near future with worker and Beat running. Look before and after the due time. Inspect the development outbox.",
+        "Nothing arrives early. The worker queues it once. Without SMTP credentials email is dev_captured, never sent; in-app delivery remains available."
+      ],
+      [
+        "Failure & retry [API/test]",
+        "In the disposable test suite simulate a broken email adapter for three attempts, then retry as owner. Try viewing the delivery log as a guardian.",
+        "The history keeps each attempt. After the retry limit the row is failed; retry does not erase history. Ordinary guardians cannot see delivery logs."
+      ],
+      [
+        "Private conversations & files",
+        "As guardian, choose an authorized staff contact. Send a message, attach a harmless file, mark read and close. Try another guardian, student and unrelated school.",
+        "Only current participants in the correct household/school can read or download. Guardian-to-guardian and student messaging are blocked; closed threads reject replies."
+      ],
+      [
+        "Business notifications",
+        "Submit an application, issue/expire an offer, change a near-term session, publish feedback, send a proposal and issue an invoice. Check the relevant recipient after each.",
+        "The expected recipient sees the matching template, not another family's notice. Check expiring-offer reminders before expiry, school confirmation requests after delivery, and overdue invoices after the ledger job."
+      ]
+    ]
+  ]
+]
