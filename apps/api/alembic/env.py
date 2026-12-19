@@ -12,6 +12,7 @@ from app.modules.core import models  # noqa: F401
 from app.modules.expenses import models as expense_models  # noqa: F401
 from app.modules.finance import models as finance_models  # noqa: F401
 from app.modules.finance import transactions  # noqa: F401
+from app.modules.franchise import models as franchise_models  # noqa: F401
 from app.modules.inventory import models as inventory_models  # noqa: F401
 from app.modules.learning import models as learning_models  # noqa: F401
 from app.modules.partners import models as partners_models  # noqa: F401
