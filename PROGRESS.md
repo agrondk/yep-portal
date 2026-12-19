@@ -1,6 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
+- M13 import framework increment: bounded multi-format intake, column/value mapping, explicit review,
+  commit and rollback with a historical-location adapter. Summary history, reconciliation, locks,
+  saved mapping templates, retention automation and remaining profiles are not yet implemented.
 - M11 franchise reporting is on main; only the four approved programs are in scope.
 - M12 is in progress: enrollment/delivery reporting and the live operations queue are implemented.
 - The finance dashboard, other role dashboards, sponsor workspace and owner summary are not complete.

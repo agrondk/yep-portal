@@ -13,3 +13,7 @@ Generated from module permission declarations.
 | `student` | — | — | — | — | — | — | — | — |
 | `school_coordinator` | — | — | — | `scheduling.calendar.view` | — | `partners.school` | — | — |
 | `sponsor` | — | — | — | — | — | — | — | — |
+
+M13: an organization-scoped owner admin or operations coordinator can view and manage that
+organization's historical location imports, including review, error downloads and rollback.
+Other roles do not receive access to the location import center.
