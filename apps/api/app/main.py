@@ -28,6 +28,7 @@ from app.modules.learning.router import router as learning_router
 from app.modules.learning.work_router import router as learning_work_router
 from app.modules.partners import document, quotes, rosters, school
 from app.modules.partners import router as partner_crm
+from app.modules.reporting.router import router as reporting_router
 from app.modules.scheduling.router import router as scheduling_router
 from app.modules.scheduling.timetable_router import router as timetable_router
 from app.modules.staff.payroll import router as payroll_router
@@ -54,6 +55,7 @@ app.include_router(expenses_router, prefix=settings.api_v1_prefix)
 app.include_router(payroll_router, prefix=settings.api_v1_prefix)
 app.include_router(finance_router, prefix=settings.api_v1_prefix)
 app.include_router(franchise_router, prefix=settings.api_v1_prefix)
+app.include_router(reporting_router, prefix=settings.api_v1_prefix)
 for ledger_module in (billing, portal, settlement):
     app.include_router(ledger_module.router, prefix=settings.api_v1_prefix)
 app.include_router(admissions_router, prefix=settings.api_v1_prefix)
