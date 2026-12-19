@@ -81,3 +81,7 @@ share the posting transaction; retrying a successful request does not post again
 M07 records `staff.created|edited|ended`, `qualification.changed`, `availability.changed`,
 `rate.changed`, `timesheet.submitted|approved|rejected`, `pay_statement.generated|submitted|approved|paid`
 and `export.payroll`. Posting and disbursement also record shared-ledger events.
+
+M13 location import records `import.uploaded`, `import.mapped`, `import.previewed`,
+`import.duplicate_resolved`, `import.committed`, and `import.rolled_back` by job and organization.
+Source rows are not copied into audit messages.

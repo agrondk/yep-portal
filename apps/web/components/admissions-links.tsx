@@ -9,6 +9,7 @@ export function AdmissionsLinks(){
  useEffect(()=>{fetch(API_URL+"/me",{credentials:"include"}).then(r=>r.ok?r.json():null).then(d=>setRoles(d?.roles??[])).catch(()=>{})},[]);
  return <nav className="form-links" aria-label={sq?"Pranimet":"Admissions"}>
  {roles.length>0&&<Link href="/communications">{sq?"Komunikimi":"Communications"}</Link>}
+ {roles.some(r=>["owner_admin","operations_coordinator"].includes(r))&&<Link href="/imports">{sq?"Importet historike":"Historical imports"}</Link>}
  {roles.some(r=>["owner_admin","operations_coordinator"].includes(r))&&<Link href="/operations-dashboard">{sq?"Puna operative sot":"Operations today"}</Link>}
  {roles.some(r=>["owner_admin","operations_coordinator"].includes(r))&&<Link href="/management-reports">{sq?"Regjistrimet dhe seancat":"Enrollment and delivery"}</Link>}
  {roles.some(r=>["owner_admin","finance_officer"].includes(r))&&<Link href="/franchise">{sq?"Raportet e franshizës":"Franchise reporting"}</Link>}
