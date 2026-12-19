@@ -1,9 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
-- Module: M10 communications, consent, private conversations and notification delivery.
-- Next module not started.
-- Last updated: 2026-12-14
+- M11 franchise reporting is on main; only the four approved programs are in scope.
+- M12 is in progress: enrollment/delivery reporting and the live operations queue are implemented.
+- The finance dashboard, other role dashboards, sponsor workspace and owner summary are not complete.
 
 ## Module status
 | Module | Status | Sub-steps done | Tests passing | Notes |
