@@ -21,6 +21,7 @@ from app.modules.core.operations_router import router as operations_router
 from app.modules.expenses.router import router as expenses_router
 from app.modules.finance import billing, portal, settlement
 from app.modules.finance.router import router as finance_router
+from app.modules.franchise.router import router as franchise_router
 from app.modules.inventory.router import router as inventory_router
 from app.modules.learning.completion_router import router as completion_router
 from app.modules.learning.router import router as learning_router
@@ -52,6 +53,7 @@ app.include_router(inventory_router, prefix=settings.api_v1_prefix)
 app.include_router(expenses_router, prefix=settings.api_v1_prefix)
 app.include_router(payroll_router, prefix=settings.api_v1_prefix)
 app.include_router(finance_router, prefix=settings.api_v1_prefix)
+app.include_router(franchise_router, prefix=settings.api_v1_prefix)
 for ledger_module in (billing, portal, settlement):
     app.include_router(ledger_module.router, prefix=settings.api_v1_prefix)
 app.include_router(admissions_router, prefix=settings.api_v1_prefix)

@@ -1,0 +1,1 @@
+"""Owner-configured franchise reporting."""
