@@ -9,7 +9,13 @@ from app.core.config import get_settings
 from app.core.database import SessionLocal, engine
 from app.core.errors import AppError
 from app.core.security import hash_password
-from app.modules.core.auth_service import active_roles, normalize_email, revoke_all_sessions
+from app.modules.core.auth_service import (
+    active_roles,
+    begin_mfa_setup,
+    normalize_email,
+    revoke_all_sessions,
+    verify_totp,
+)
 from app.modules.core.models import (
     Organization,
     Role,
@@ -51,6 +57,12 @@ def admin_create(email: str | None) -> None:
             email_verified_at=now,
             created_at=now,
         )
+        if get_settings().app_env == "production":
+            secret, _ = begin_mfa_setup(user)
+            print("Enroll this key in your authenticator on this private terminal:", secret)
+            if not verify_totp(user, getpass.getpass("Authenticator code: ")):
+                raise SystemExit("Code did not match; no administrator was created.")
+            user.mfa_enabled = True
         db.add(user)
         db.flush()
         db.add(
