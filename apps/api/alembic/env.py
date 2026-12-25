@@ -20,6 +20,7 @@ from app.modules.loans import models as loan_models  # noqa: F401
 from app.modules.partners import models as partners_models  # noqa: F401
 from app.modules.scheduling import models as scheduling_models  # noqa: F401
 from app.modules.staff import models as staff_models  # noqa: F401
+from app.modules.surveys import models as survey_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

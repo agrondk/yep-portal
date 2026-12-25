@@ -1,6 +1,9 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
+- M16-A: survey administration, bilingual editable starters and immutable template versions,
+  offering/family and school campaigns, invitation preparation and consent-aware M10 queueing.
+  Response collection, reminders, analytics, moderation and follow-ups remain pending.
 - M14-A: scoped loan register, versioned schedules, split shared-ledger payments and reversals.
   Lender reconciliation/reminders and bank statement matching remain pending.
 - M15-A: separate production Compose configuration, HTTPS proxy, role-separated database,

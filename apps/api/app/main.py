@@ -35,6 +35,7 @@ from app.modules.scheduling.router import router as scheduling_router
 from app.modules.scheduling.timetable_router import router as timetable_router
 from app.modules.staff.payroll import router as payroll_router
 from app.modules.staff.router import router as staff_router
+from app.modules.surveys.router import router as surveys_router
 from app.schemas import HealthResponse
 
 settings = get_settings()
@@ -52,6 +53,7 @@ register_error_handlers(app)
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
 app.include_router(comms_router, prefix=settings.api_v1_prefix)
 app.include_router(staff_router, prefix=settings.api_v1_prefix)
+app.include_router(surveys_router, prefix=settings.api_v1_prefix)
 app.include_router(inventory_router, prefix=settings.api_v1_prefix)
 app.include_router(expenses_router, prefix=settings.api_v1_prefix)
 app.include_router(payroll_router, prefix=settings.api_v1_prefix)

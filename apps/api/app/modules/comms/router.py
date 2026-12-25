@@ -237,7 +237,11 @@ def deliveries(auth: Auth, db: Db) -> list[dict[str, Any]]:
             )
         ]
         # Never expose invitation codes, reset tokens or raw payloads through a log.
-        if r.status == "dev_captured" and "version" in r.payload:
+        if (
+            r.status == "dev_captured"
+            and "version" in r.payload
+            and r.template_key != "survey_invitation"
+        ):
             info.update(subject=r.payload["subject"], body=r.payload["message"])
         out.append(info)
     return out

@@ -85,3 +85,6 @@ and `export.payroll`. Posting and disbursement also record shared-ledger events.
 M13 location import records `import.uploaded`, `import.mapped`, `import.previewed`,
 `import.duplicate_resolved`, `import.committed`, and `import.rolled_back` by job and organization.
 Source rows are not copied into audit messages.
+
+M16-A: `survey.template_changed`, `survey.campaign_created`, `survey.campaign_opened` and
+`survey.invitations_sent` record the actor, organization and design/campaign identity only.
