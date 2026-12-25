@@ -1,0 +1,99 @@
+name: yep-production
+x-logging: &logs
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+x-app: &app
+  image: yep-api:production
+  build: ./apps/api
+  restart: unless-stopped
+  logging: *logs
+  environment: &env
+    APP_ENV: production
+    DATABASE_URL: postgresql+psycopg://yep_app:${DB_RUNTIME_PASSWORD:?required}@postgres:5432/yep
+    WEB_ORIGINS: '["https://${PORTAL_DOMAIN:?required}"]'
+    CELERY_BROKER_URL: redis://redis:6379/0
+    SESSION_COOKIE_SECURE: "true"
+    MFA_REQUIRED_FOR_PRIVILEGED: "true"
+    MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?required}
+    SMTP_HOST: ${SMTP_HOST:?required}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USERNAME: ${SMTP_USERNAME:?required}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:?required}
+    SMTP_FROM: ${SMTP_FROM:?required}
+    S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:?required}
+    S3_PRIVATE_BUCKET: ${S3_PRIVATE_BUCKET:?required}
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY:?required}
+    S3_SECRET_KEY: ${S3_SECRET_KEY:?required}
+    S3_REGION: ${S3_REGION:-us-east-1}
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      POSTGRES_DB: yep
+      POSTGRES_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:?required}
+      POSTGRES_RUNTIME_PASSWORD: ${DB_RUNTIME_PASSWORD:?required}
+      POSTGRES_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?required}
+    volumes: [pg:/var/lib/postgresql/data, "./deploy/init-roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","yep"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [broker:/data]
+    logging: *logs
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+  migrate:
+    <<: *app
+    restart: "no"
+    environment:
+      <<: *env
+      DATABASE_URL: postgresql+psycopg://yep_migrate:${DB_MIGRATION_PASSWORD:?required}@postgres:5432/yep
+    depends_on: {postgres: {condition: service_healthy}}
+    command: ["alembic","upgrade","head"]
+  api:
+    <<: *app
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *app
+    command: ["celery","-A","app.worker:celery_app","worker","--loglevel=INFO","--concurrency=2"]
+  beat:
+    <<: *app
+    command: ["celery","-A","app.worker:celery_app","beat","--loglevel=INFO","--schedule=/home/portal/celerybeat-schedule"]
+  web:
+    build:
+      context: ./apps/web
+      args: {NEXT_PUBLIC_API_URL: "https://${PORTAL_DOMAIN:?required}/api/v1"}
+    restart: unless-stopped
+    logging: *logs
+    environment: {NEXT_PUBLIC_API_URL: "https://${PORTAL_DOMAIN:?required}/api/v1"}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/en/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logs
+    ports: ["80:80","443:443"]
+    environment: {PORTAL_DOMAIN: "${PORTAL_DOMAIN:?required}"}
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "certs:/data","caddy_config:/config"]
+    depends_on: {api: {condition: service_healthy},web: {condition: service_healthy}}
+volumes: {pg: {}, broker: {}, certs: {}, caddy_config: {}}

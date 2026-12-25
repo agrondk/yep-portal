@@ -1,4 +1,6 @@
 .env
+production.env
+portal.env
 .venv/
 __pycache__/
 *.py[cod]

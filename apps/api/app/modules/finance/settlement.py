@@ -228,7 +228,7 @@ def paid(db: Session, d: FinancialDocument, term: UUID | None = None) -> Decimal
 
 
 def available(db: Session, p: Payment) -> Decimal:
-    if p.direction != "in" or p.reversed_by_payment_id:
+    if p.direction != "in" or p.reversed_by_payment_id or p.method == "loan":
         return ZERO
     used = (
         db.scalar(
@@ -323,6 +323,8 @@ def get_payment(db: Session, ctx: Staff, key: UUID) -> tuple[Payment, Party]:
         raise missing()
     party = lock_party(db, ctx, p.party_id)
     db.refresh(p)
+    if p.method == "loan":
+        raise problem("Use the financial loan register for this payment.")
     return p, party
 
 

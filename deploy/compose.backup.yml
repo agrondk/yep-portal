@@ -1,0 +1,23 @@
+services:
+  backup:
+    profiles: [backup]
+    build:
+      context: ./apps/api
+      target: backup
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://yep_app:${DB_RUNTIME_PASSWORD:?required}@postgres:5432/yep
+      PGUSER: yep_app
+      PGDATABASE: yep
+      PGHOST: postgres
+      PGPASSWORD: ${DB_RUNTIME_PASSWORD:?required}
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:?required}
+      S3_PRIVATE_BUCKET: ${S3_PRIVATE_BUCKET:?required}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?required}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?required}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      BACKUP_ENDPOINT: ${BACKUP_ENDPOINT:?offsite HTTPS endpoint required}
+      BACKUP_BUCKET: ${BACKUP_BUCKET:?offsite private bucket required}
+      BACKUP_ACCESS_KEY: ${BACKUP_ACCESS_KEY:?required}
+      BACKUP_SECRET_KEY: ${BACKUP_SECRET_KEY:?required}
+      BACKUP_REGION: ${BACKUP_REGION:-us-east-1}
