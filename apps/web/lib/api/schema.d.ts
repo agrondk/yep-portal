@@ -1907,6 +1907,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/loans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_api_v1_loans_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_api_v1_loans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detail */
+        get: operations["detail_api_v1_loans__key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{key}/schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Schedule */
+        post: operations["schedule_api_v1_loans__key__schedules_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{key}/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post */
+        post: operations["post_api_v1_loans__key__transactions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{key}/transactions/{pid}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse */
+        post: operations["reverse_api_v1_loans__key__transactions__pid__reverse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/metrics/definitions": {
         parameters: {
             query?: never;
@@ -5811,26 +5897,6 @@ export interface components {
              */
             is_primary: boolean;
         };
-        /** Correction */
-        Correction: {
-            /**
-             * Attendance Id
-             * Format: uuid
-             */
-            attendance_id: string;
-            /**
-             * Old Status
-             * @enum {string}
-             */
-            old_status: "present" | "absent" | "late" | "excused";
-            /**
-             * New Status
-             * @enum {string}
-             */
-            new_status: "present" | "absent" | "late" | "excused";
-            /** Reason */
-            reason: string;
-        };
         /** CorrectionView */
         CorrectionView: {
             /**
@@ -6155,6 +6221,20 @@ export interface components {
              * @default tuition
              */
             account_category: string;
+        };
+        /** Due */
+        Due: {
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Principal Due */
+            principal_due: number | string;
+            /** Interest Due */
+            interest_due: number | string;
+            /** Fees Due */
+            fees_due: number | string;
         };
         /** Eligibility */
         Eligibility: {
@@ -7873,41 +7953,6 @@ export interface components {
             /** Delegate User Id */
             delegate_user_id?: string | null;
         };
-        /** Posting */
-        Posting: {
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-            /** Asset Id */
-            asset_id?: string | null;
-            /**
-             * Location Id
-             * Format: uuid
-             */
-            location_id: string;
-            /**
-             * Qty
-             * @default 1
-             */
-            qty: number;
-            /**
-             * Reason
-             * @default
-             */
-            reason: string;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "opening" | "consume" | "adjust" | "dispose";
-            /**
-             * Decrease
-             * @default false
-             */
-            decrease: boolean;
-        };
         /** Pref */
         Pref: {
             /**
@@ -8748,23 +8793,6 @@ export interface components {
             /** Offering Id */
             offering_id?: string | null;
         };
-        /** Schedule */
-        Schedule: {
-            /**
-             * Offering Id
-             * Format: uuid
-             */
-            offering_id: string;
-            /**
-             * Valid From
-             * Format: date
-             */
-            valid_from: string;
-            /** Amount */
-            amount: number | string;
-            /** Days */
-            days?: number[];
-        };
         /**
          * ScopeType
          * @enum {string}
@@ -8893,6 +8921,48 @@ export interface components {
              * @default true
              */
             active: boolean;
+        };
+        /** Terms */
+        Terms: {
+            /**
+             * Lender Party Id
+             * Format: uuid
+             */
+            lender_party_id: string;
+            /** Reference */
+            reference: string;
+            /** Principal */
+            principal: number | string;
+            /**
+             * Currency
+             * @default EUR
+             */
+            currency: string;
+            /**
+             * Disbursement Date
+             * Format: date
+             */
+            disbursement_date: string;
+            /**
+             * Maturity Date
+             * Format: date
+             */
+            maturity_date: string;
+            /**
+             * Interest Terms
+             * @default
+             */
+            interest_terms: string;
+            /**
+             * Fees Terms
+             * @default
+             */
+            fees_terms: string;
+            /**
+             * Frequency
+             * @default manual
+             */
+            frequency: string;
         };
         /** TokenRequest */
         TokenRequest: {
@@ -9209,6 +9279,23 @@ export interface components {
              */
             reason: string;
         };
+        /** Schedule */
+        app__modules__finance__billing__Schedule: {
+            /**
+             * Offering Id
+             * Format: uuid
+             */
+            offering_id: string;
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+            /** Amount */
+            amount: number | string;
+            /** Days */
+            days?: number[];
+        };
         /** Reason */
         app__modules__finance__settlement__Reason: {
             /** Reason */
@@ -9235,6 +9322,41 @@ export interface components {
             day: string;
             /** Reference */
             reference: string;
+        };
+        /** Posting */
+        app__modules__inventory__router__Posting: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /** Asset Id */
+            asset_id?: string | null;
+            /**
+             * Location Id
+             * Format: uuid
+             */
+            location_id: string;
+            /**
+             * Qty
+             * @default 1
+             */
+            qty: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "opening" | "consume" | "adjust" | "dispose";
+            /**
+             * Decrease
+             * @default false
+             */
+            decrease: boolean;
         };
         /** Transfer */
         app__modules__inventory__router__Transfer: {
@@ -9282,6 +9404,26 @@ export interface components {
             /** Wording En */
             wording_en: string;
         };
+        /** Correction */
+        app__modules__learning__schemas__Correction: {
+            /**
+             * Attendance Id
+             * Format: uuid
+             */
+            attendance_id: string;
+            /**
+             * Old Status
+             * @enum {string}
+             */
+            old_status: "present" | "absent" | "late" | "excused";
+            /**
+             * New Status
+             * @enum {string}
+             */
+            new_status: "present" | "absent" | "late" | "excused";
+            /** Reason */
+            reason: string;
+        };
         /** SessionView */
         app__modules__learning__schemas__SessionView: {
             /**
@@ -9311,6 +9453,56 @@ export interface components {
             end_at: string;
             /** Status */
             status: string;
+        };
+        /** Correction */
+        app__modules__loans__router__Correction: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Reason */
+            reason: string;
+        };
+        /** Posting */
+        app__modules__loans__router__Posting: {
+            /**
+             * Cash Account Id
+             * Format: uuid
+             */
+            cash_account_id: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "disbursement" | "repayment";
+            /** Principal */
+            principal: number | string;
+            /**
+             * Interest
+             * @default 0
+             */
+            interest: number | string;
+            /**
+             * Fee
+             * @default 0
+             */
+            fee: number | string;
+        };
+        /** Schedule */
+        app__modules__loans__router__Schedule: {
+            /**
+             * Effective From
+             * Format: date
+             */
+            effective_from: string;
+            /** Installments */
+            installments: components["schemas"]["Due"][];
         };
         /** Decision */
         app__modules__partners__schemas__Decision: {
@@ -11433,7 +11625,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Posting"];
+                "application/json": components["schemas"]["app__modules__inventory__router__Posting"];
             };
         };
         responses: {
@@ -14743,6 +14935,245 @@ export interface operations {
             };
         };
     };
+    listing_api_v1_loans_get: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_api_v1_loans_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Terms"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    detail_api_v1_loans__key__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    schedule_api_v1_loans__key__schedules_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__modules__loans__router__Schedule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_api_v1_loans__key__transactions_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__modules__loans__router__Posting"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reverse_api_v1_loans__key__transactions__pid__reverse_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                key: string;
+                pid: string;
+            };
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__modules__loans__router__Correction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     definitions_api_v1_metrics_definitions_get: {
         parameters: {
             query: {
@@ -14901,7 +15332,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Schedule"];
+                "application/json": components["schemas"]["app__modules__finance__billing__Schedule"];
             };
         };
         responses: {
@@ -18732,7 +19163,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Correction"];
+                "application/json": components["schemas"]["app__modules__learning__schemas__Correction"];
             };
         };
         responses: {

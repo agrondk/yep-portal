@@ -1,6 +1,11 @@
 # PROGRESS.md — YEP Portal build log
 
 ## Current position
+- M14-A: scoped loan register, versioned schedules, split shared-ledger payments and reversals.
+  Lender reconciliation/reminders and bank statement matching remain pending.
+- M15-A: separate production Compose configuration, HTTPS proxy, role-separated database,
+  private storage configuration, readiness checks, log rotation and TOTP first-admin enrollment.
+  Hosted verification, off-site backups/restore, security review and acceptance remain release gates.
 - M13 import framework increment: bounded multi-format intake, column/value mapping, explicit review,
   commit and rollback with a historical-location adapter. Summary history, reconciliation, locks,
   saved mapping templates, retention automation and remaining profiles are not yet implemented.

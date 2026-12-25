@@ -1,0 +1,9 @@
+[Unit]
+Description=YEP off-site PostgreSQL and private objects backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/yep-portal
+ExecStart=/usr/bin/docker compose --env-file /etc/yep/portal.env -f compose.production.yml -f deploy/compose.backup.yml --profile backup run --rm --no-deps backup
