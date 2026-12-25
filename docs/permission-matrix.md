@@ -17,3 +17,6 @@ Generated from module permission declarations.
 M13: an organization-scoped owner admin or operations coordinator can view and manage that
 organization's historical location imports, including review, error downloads and rollback.
 Other roles do not receive access to the location import center.
+
+M16-A: only organization-scoped owners and operations coordinators manage survey designs
+and campaigns. Campaign APIs return counts, not recipient identities or invitation secrets.

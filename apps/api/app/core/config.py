@@ -8,6 +8,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=("../../.env", ".env"), extra="ignore")
 
     app_env: str = "development"
+    # Keep disabled until a compatible response collector has been deployed.
+    survey_response_origin: str = Field(
+        default="", pattern=r"^(?:|https://[a-zA-Z0-9.-]+(?::[0-9]+)?/?)$"
+    )
     app_name: str = "YEP Portal API"
     api_v1_prefix: str = "/api/v1"
     web_origins: list[str] = ["http://127.0.0.1:3000", "http://localhost:3000"]

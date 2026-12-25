@@ -593,6 +593,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/surveys/starters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Starter Designs */
+        get: operations["starter_designs_api_v1_surveys_starters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Templates */
+        get: operations["templates_api_v1_surveys_templates_get"];
+        put?: never;
+        /** Save */
+        post: operations["save_api_v1_surveys_templates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/templates/{tid}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate */
+        post: operations["activate_api_v1_surveys_templates__tid__activate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Targets */
+        get: operations["targets_api_v1_surveys_targets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campaigns */
+        get: operations["campaigns_api_v1_surveys_campaigns_get"];
+        put?: never;
+        /** Create */
+        post: operations["create_api_v1_surveys_campaigns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/surveys/campaigns/{cid}/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open Campaign */
+        post: operations["open_campaign_api_v1_surveys_campaigns__cid__open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/operations/organizations": {
         parameters: {
             query?: never;
@@ -6010,20 +6114,6 @@ export interface components {
              */
             delivered_at: string;
         };
-        /** Design */
-        Design: {
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-            /** Version */
-            version: number;
-            /** Components */
-            components: {
-                [key: string]: number;
-            };
-        };
         /** Details */
         Details: {
             /**
@@ -6060,7 +6150,7 @@ export interface components {
              * @enum {string}
              */
             language: "sq" | "en";
-            option: components["schemas"]["Option"];
+            option: components["schemas"]["app__modules__partners__schemas__Option"];
         };
         /** Disbursement */
         Disbursement: {
@@ -6923,6 +7013,31 @@ export interface components {
             /** Reservation Id */
             reservation_id?: string | null;
         };
+        /** Item */
+        Item: {
+            /** Text Sq */
+            text_sq: string;
+            /** Text En */
+            text_en: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "rating_1_5" | "nps_0_10" | "single_choice" | "multi_choice" | "yes_no" | "text";
+            /**
+             * Metric Tag
+             * @default other
+             * @enum {string}
+             */
+            metric_tag: "overall_satisfaction" | "nps" | "instructor" | "content" | "communication" | "value_for_money" | "facilities" | "schedule" | "other";
+            /**
+             * Required
+             * @default true
+             */
+            required: boolean;
+            /** Options */
+            options?: components["schemas"]["app__modules__surveys__router__Option"][];
+        };
         /** ItemIn */
         ItemIn: {
             /**
@@ -6978,6 +7093,29 @@ export interface components {
             detail: {
                 [key: string]: unknown;
             };
+        };
+        /** Launch */
+        Launch: {
+            /**
+             * Template Id
+             * Format: uuid
+             */
+            template_id: string;
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /**
+             * Open From
+             * Format: date-time
+             */
+            open_from: string;
+            /**
+             * Open Until
+             * Format: date-time
+             */
+            open_until: string;
         };
         /** LearnerInput */
         LearnerInput: {
@@ -7707,49 +7845,6 @@ export interface components {
             /** Granted */
             granted: boolean;
         };
-        /** Option */
-        Option: {
-            /** Label */
-            label: string;
-            /**
-             * Program Id
-             * Format: uuid
-             */
-            program_id: string;
-            /** Session Minutes */
-            session_minutes: number;
-            /** Sessions Per Week Per Group */
-            sessions_per_week_per_group: number;
-            /** Weeks Planned */
-            weeks_planned: number;
-            /**
-             * Start Date
-             * Format: date
-             */
-            start_date: string;
-            /** Regular Price */
-            regular_price: number | string;
-            /** Promo Price */
-            promo_price?: number | string | null;
-            /** Promo Valid Until */
-            promo_valid_until?: string | null;
-            /** Promo Sessions Limit */
-            promo_sessions_limit?: number | null;
-            /**
-             * Price Basis
-             * @default per_group_session
-             * @enum {string}
-             */
-            price_basis: "per_group_session" | "per_child_month" | "lump_sum";
-            /**
-             * Vat Mode
-             * @default not_applicable
-             * @enum {string}
-             */
-            vat_mode: "included" | "excluded" | "not_applicable";
-            /** Groups */
-            groups: components["schemas"]["Group"][];
-        };
         /** Override */
         Override: {
             /** Override Reason */
@@ -8333,7 +8428,7 @@ export interface components {
              */
             valid_until: string;
             /** Options */
-            options: components["schemas"]["Option"][];
+            options: components["schemas"]["app__modules__partners__schemas__Option"][];
             /** Sections */
             sections?: components["schemas"]["Section"][];
         };
@@ -9323,6 +9418,20 @@ export interface components {
             /** Reference */
             reference: string;
         };
+        /** Design */
+        app__modules__inventory__router__Design: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /** Version */
+            version: number;
+            /** Components */
+            components: {
+                [key: string]: number;
+            };
+        };
         /** Posting */
         app__modules__inventory__router__Posting: {
             /**
@@ -9514,6 +9623,49 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** Option */
+        app__modules__partners__schemas__Option: {
+            /** Label */
+            label: string;
+            /**
+             * Program Id
+             * Format: uuid
+             */
+            program_id: string;
+            /** Session Minutes */
+            session_minutes: number;
+            /** Sessions Per Week Per Group */
+            sessions_per_week_per_group: number;
+            /** Weeks Planned */
+            weeks_planned: number;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /** Regular Price */
+            regular_price: number | string;
+            /** Promo Price */
+            promo_price?: number | string | null;
+            /** Promo Valid Until */
+            promo_valid_until?: string | null;
+            /** Promo Sessions Limit */
+            promo_sessions_limit?: number | null;
+            /**
+             * Price Basis
+             * @default per_group_session
+             * @enum {string}
+             */
+            price_basis: "per_group_session" | "per_child_month" | "lump_sum";
+            /**
+             * Vat Mode
+             * @default not_applicable
+             * @enum {string}
+             */
+            vat_mode: "included" | "excluded" | "not_applicable";
+            /** Groups */
+            groups: components["schemas"]["Group"][];
+        };
         /** Transfer */
         app__modules__scheduling__schemas__Transfer: {
             /**
@@ -9592,6 +9744,36 @@ export interface components {
             generated_from_rule_id: string | null;
             /** Replaces Session Id */
             replaces_session_id: string | null;
+        };
+        /** Design */
+        app__modules__surveys__router__Design: {
+            /** Key */
+            key: string;
+            /** Title Sq */
+            title_sq: string;
+            /** Title En */
+            title_en: string;
+            /**
+             * Audience
+             * @enum {string}
+             */
+            audience: "guardian" | "school_coordinator";
+            /**
+             * Anonymous
+             * @default true
+             */
+            anonymous: boolean;
+            /** Questions */
+            questions: components["schemas"]["Item"][];
+        };
+        /** Option */
+        app__modules__surveys__router__Option: {
+            /** Key */
+            key: string;
+            /** Sq */
+            sq: string;
+            /** En */
+            en: string;
         };
     };
     responses: never;
@@ -11232,6 +11414,306 @@ export interface operations {
             };
         };
     };
+    starter_designs_api_v1_surveys_starters_get: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    templates_api_v1_surveys_templates_get: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_api_v1_surveys_templates_post: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__modules__surveys__router__Design"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    activate_api_v1_surveys_templates__tid__activate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                tid: string;
+            };
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    targets_api_v1_surveys_targets_get: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    campaigns_api_v1_surveys_campaigns_get: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_api_v1_surveys_campaigns_post: {
+        parameters: {
+            query: {
+                org: string;
+            };
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Launch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    open_campaign_api_v1_surveys_campaigns__cid__open_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                cid: string;
+            };
+            cookie?: {
+                yep_csrf?: string | null;
+                yep_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     organizations_api_v1_operations_organizations_get: {
         parameters: {
             query?: never;
@@ -12158,7 +12640,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Design"];
+                "application/json": components["schemas"]["app__modules__inventory__router__Design"];
             };
         };
         responses: {
@@ -19784,7 +20266,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Option"];
+                "application/json": components["schemas"]["app__modules__partners__schemas__Option"];
             };
         };
         responses: {
